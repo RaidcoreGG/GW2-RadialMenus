@@ -10,13 +10,13 @@
 #include "Core/RadialContext.h"
 
 extern HMODULE SelfModule;
-extern AddonAPI* APIDefs;
-extern AddonDefinition AddonDef;
+extern AddonAPI_t* APIDefs;
+extern AddonDefinition_t AddonDef;
 extern HWND WindowHandle;
 
 extern Mumble::Data* MumbleLink;
 extern Mumble::Identity* MumbleIdentity;
-extern NexusLinkData* NexusLink;
+extern NexusLinkData_t* NexusLink;
 extern RTAPI::RealTimeData* RTAPIData;
 
 extern CRadialContext* RadialCtx;

@@ -21,13 +21,13 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
@@ -75,8 +75,8 @@
       <EnableUAC>false</EnableUAC>
     </Link>
     <PreBuildEvent>
-      <Command>CALL $(SolutionDir)Scripts\remoteurl.bat
-CALL $(SolutionDir)Scripts\version.bat</Command>
+      <Command>CALL "$(SolutionDir)Scripts\remoteurl.bat" "$(ProjectDir)src"
+CALL "$(SolutionDir)Scripts\version.bat" "$(ProjectDir)src"</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -103,8 +103,8 @@ CALL $(SolutionDir)Scripts\version.bat</Command>
       <EnableUAC>false</EnableUAC>
     </Link>
     <PreBuildEvent>
-      <Command>CALL $(SolutionDir)Scripts\remoteurl.bat
-CALL $(SolutionDir)Scripts\version.bat</Command>
+      <Command>CALL "$(SolutionDir)Scripts\remoteurl.bat" "$(ProjectDir)src"
+CALL "$(SolutionDir)Scripts\version.bat" "$(ProjectDir)src"</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

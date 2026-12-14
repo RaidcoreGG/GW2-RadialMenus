@@ -33,7 +33,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 /// GetAddonDef:
 /// 	Returns information about the addon.
 ///----------------------------------------------------------------------------------------------------
-extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
+extern "C" __declspec(dllexport) AddonDefinition_t* GetAddonDef()
 {
 	AddonDef.Signature = 67000002;
 	AddonDef.APIVersion = NEXUS_API_VERSION;
@@ -47,7 +47,7 @@ extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
 	AddonDef.Load = Addon::Load;
 	AddonDef.Unload = Addon::Unload;
 
-	AddonDef.Provider = EUpdateProvider_GitHub;
+	AddonDef.Provider = UP_GitHub;
 	AddonDef.UpdateLink = REMOTE_URL;
 
 	return &AddonDef;

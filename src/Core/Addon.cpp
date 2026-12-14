@@ -23,11 +23,11 @@ namespace Addon
 	{
 		MumbleIdentity = (Mumble::Identity*)aEventArgs;
 		std::thread([]() {
-			APIDefs->Events.Unsubscribe("EV_MUMBLE_IDENTITY_UPDATED", OnMumbleIdentityUpdated);
+			APIDefs->Events_Unsubscribe("EV_MUMBLE_IDENTITY_UPDATED", OnMumbleIdentityUpdated);
 		}).detach();
 	}
 
-	void Load(AddonAPI* aApi)
+	void Load(AddonAPI_t* aApi)
 	{
 		APIDefs = aApi;
 
@@ -35,20 +35,20 @@ namespace Addon
 		ImGui::SetCurrentContext((ImGuiContext*)APIDefs->ImguiContext);
 		ImGui::SetAllocatorFunctions((void* (*)(size_t, void*))APIDefs->ImguiMalloc, (void(*)(void*, void*))APIDefs->ImguiFree);
 
-		MumbleLink = (Mumble::Data*)APIDefs->DataLink.Get("DL_MUMBLE_LINK");
-		NexusLink = (NexusLinkData*)APIDefs->DataLink.Get("DL_NEXUS_LINK");
-		MumbleIdentity = (Mumble::Identity*)APIDefs->DataLink.Get("DL_MUMBLE_LINK_IDENTITY");
-		RTAPIData = (RTAPI::RealTimeData*)APIDefs->DataLink.Get(DL_RTAPI);
+		MumbleLink = (Mumble::Data*)APIDefs->DataLink_Get("DL_MUMBLE_LINK");
+		NexusLink = (NexusLinkData_t*)APIDefs->DataLink_Get("DL_NEXUS_LINK");
+		MumbleIdentity = (Mumble::Identity*)APIDefs->DataLink_Get("DL_MUMBLE_LINK_IDENTITY");
+		RTAPIData = (RTAPI::RealTimeData*)APIDefs->DataLink_Get(DL_RTAPI);
 
 		if (RTAPIData && RTAPIData->GameBuild == 0)
 		{
 			RTAPIData = nullptr;
 		}
 
-		GW2Root = APIDefs->Paths.GetGameDirectory();
-		AddonDirectory = APIDefs->Paths.GetAddonDirectory("RadialMenus");
-		PacksDirectory = APIDefs->Paths.GetAddonDirectory("RadialMenus\\packs");
-		IconsDirectory = APIDefs->Paths.GetAddonDirectory("RadialMenus\\icons");
+		GW2Root = APIDefs->Paths_GetGameDirectory();
+		AddonDirectory = APIDefs->Paths_GetAddonDirectory("RadialMenus");
+		PacksDirectory = APIDefs->Paths_GetAddonDirectory("RadialMenus\\packs");
+		IconsDirectory = APIDefs->Paths_GetAddonDirectory("RadialMenus\\icons");
 
 		bool firstInstall = false;
 		if (!std::filesystem::exists(AddonDirectory))
@@ -59,11 +59,11 @@ namespace Addon
 		std::filesystem::create_directory(PacksDirectory);
 		std::filesystem::create_directory(IconsDirectory);
 
-		APIDefs->Events.Subscribe("EV_MUMBLE_IDENTITY_UPDATED", OnMumbleIdentityUpdated);
-		APIDefs->Events.Subscribe("EV_ADDON_LOADED", (EVENT_CONSUME)OnAddonLoaded);
-		APIDefs->Events.Subscribe("EV_ADDON_UNLOADED", (EVENT_CONSUME)OnAddonUnloaded);
+		APIDefs->Events_Subscribe("EV_MUMBLE_IDENTITY_UPDATED", OnMumbleIdentityUpdated);
+		APIDefs->Events_Subscribe("EV_ADDON_LOADED", (EVENT_CONSUME)OnAddonLoaded);
+		APIDefs->Events_Subscribe("EV_ADDON_UNLOADED", (EVENT_CONSUME)OnAddonUnloaded);
 
-		Lang::Init(APIDefs->Localization.Set);
+		Lang::Init(APIDefs->Localization_Set);
 		RadialCtx = new CRadialContext();
 		RadialCtx->Load();
 
@@ -72,20 +72,20 @@ namespace Addon
 			RadialCtx->CreateDefaultMountRadial();
 		}
 
-		APIDefs->Renderer.Register(ERenderType_Render, Addon::Render);
-		APIDefs->Renderer.Register(ERenderType_OptionsRender, Addon::RenderOptions);
-		APIDefs->WndProc.Register(Addon::WndProc);
+		APIDefs->GUI_Register(RT_Render, Addon::Render);
+		APIDefs->GUI_Register(RT_OptionsRender, Addon::RenderOptions);
+		APIDefs->WndProc_Register(Addon::WndProc);
 	}
 
 	void Unload()
 	{
-		APIDefs->Events.Unsubscribe("EV_MUMBLE_IDENTITY_UPDATED", OnMumbleIdentityUpdated);
-		APIDefs->Events.Unsubscribe("EV_ADDON_LOADED", (EVENT_CONSUME)OnAddonLoaded);
-		APIDefs->Events.Unsubscribe("EV_ADDON_UNLOADED", (EVENT_CONSUME)OnAddonUnloaded);
+		APIDefs->Events_Unsubscribe("EV_MUMBLE_IDENTITY_UPDATED", OnMumbleIdentityUpdated);
+		APIDefs->Events_Unsubscribe("EV_ADDON_LOADED", (EVENT_CONSUME)OnAddonLoaded);
+		APIDefs->Events_Unsubscribe("EV_ADDON_UNLOADED", (EVENT_CONSUME)OnAddonUnloaded);
 
-		APIDefs->Renderer.Deregister(Addon::Render);
-		APIDefs->Renderer.Deregister(Addon::RenderOptions);
-		APIDefs->WndProc.Deregister(Addon::WndProc);
+		APIDefs->GUI_Deregister(Addon::Render);
+		APIDefs->GUI_Deregister(Addon::RenderOptions);
+		APIDefs->WndProc_Deregister(Addon::WndProc);
 
 		delete RadialCtx;
 	}
@@ -109,7 +109,7 @@ namespace Addon
 
 		if (*aSignature == RTAPI_SIG)
 		{
-			RTAPIData = (RTAPI::RealTimeData*)APIDefs->DataLink.Get(DL_RTAPI);
+			RTAPIData = (RTAPI::RealTimeData*)APIDefs->DataLink_Get(DL_RTAPI);
 		}
 	}
 	void OnAddonUnloaded(int* aSignature)

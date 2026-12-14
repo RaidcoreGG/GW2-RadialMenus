@@ -42,11 +42,11 @@ ImVec2 GetCursorPosWR(int x, int y)
 	return ImVec2(x + xOffset, y + yOffset);
 }
 
-CRadialMenu::CRadialMenu(AddonAPI* aAPI, HMODULE aModule, std::filesystem::path aPath, int aID, std::string aIdentifier, float aScale, int aHoverTimeout, ERadialType aRadialMenuType, ESelectionMode aSelectionMode)
+CRadialMenu::CRadialMenu(AddonAPI_t* aAPI, HMODULE aModule, std::filesystem::path aPath, int aID, std::string aIdentifier, float aScale, int aHoverTimeout, ERadialType aRadialMenuType, ESelectionMode aSelectionMode)
 {
 	this->API = aAPI;
 	this->Module = aModule;
-	this->NexusLink = (NexusLinkData*)this->API->DataLink.Get("DL_NEXUS_LINK");
+	this->NexusLink = (NexusLinkData_t*)this->API->DataLink_Get("DL_NEXUS_LINK");
 
 	this->Path = aPath;
 
@@ -178,7 +178,7 @@ bool CRadialMenu::Render()
 
 		::SetCursorPos(this->SetCursorPosition.x, this->SetCursorPosition.y);
 		ImGui::GetIO().MousePos = this->SetCursorPosition;
-		this->API->WndProc.SendToGameOnly(0, WM_MOUSEMOVE, 0, MAKELPARAM(this->SetCursorPosition.x, this->SetCursorPosition.y));
+		this->API->WndProc_SendToGameOnly(0, WM_MOUSEMOVE, 0, MAKELPARAM(this->SetCursorPosition.x, this->SetCursorPosition.y));
 	}
 
 	if (this->Type == ERadialType::None) { return false; }
@@ -251,20 +251,20 @@ bool CRadialMenu::Render()
 				switch (this->InnerRadius)
 				{
 					case EInnerRadius::Small:
-						this->BaseTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_BASE", TEX_MW_1_BASE, this->Module);
+						this->BaseTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_BASE", TEX_MW_1_BASE, this->Module);
 						break;
 					case EInnerRadius::Medium:
-						this->BaseTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_BASE", TEX_MW_2_BASE, this->Module);
+						this->BaseTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_BASE", TEX_MW_2_BASE, this->Module);
 						break;
 					default:
 					case EInnerRadius::Big:
-						this->BaseTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_BASE", TEX_MW_3_BASE, this->Module);
+						this->BaseTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_BASE", TEX_MW_3_BASE, this->Module);
 						break;
 				}
 			}
 			else if (this->Type == ERadialType::Small)
 			{
-				this->BaseTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_BASE", TEX_MWS_BASE, this->Module);
+				this->BaseTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_BASE", TEX_MWS_BASE, this->Module);
 			}
 		}
 
@@ -279,7 +279,7 @@ bool CRadialMenu::Render()
 			}
 			else
 			{
-				this->DividerTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_DIVIDER", TEX_MWS_DIVIDER, this->Module);
+				this->DividerTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_DIVIDER", TEX_MWS_DIVIDER, this->Module);
 			}
 		}
 
@@ -334,7 +334,7 @@ bool CRadialMenu::Render()
 				}
 				else
 				{
-					item->Icon.Texture = this->API->Textures.Get(item->Icon.Value.c_str());
+					item->Icon.Texture = this->API->Textures_Get(item->Icon.Value.c_str());
 				}
 			}
 		}
@@ -416,9 +416,9 @@ bool CRadialMenu::Activate()
 	{
 		std::thread([this]() {
 
-			this->API->GameBinds.Press(EGameBinds_CameraActionMode);
+			this->API->GameBinds_Press(GB_CameraActionMode);
 			Sleep(10);
-			this->API->GameBinds.Release(EGameBinds_CameraActionMode);
+			this->API->GameBinds_Release(GB_CameraActionMode);
 			Sleep(10); /* this delay is needed in order to set the cursor after action cam has been toggled */
 			this->SetCursorPosition = GetCursorPosWR(this->Origin.x, this->Origin.y);
 			this->SetCursor = true;
@@ -428,7 +428,7 @@ bool CRadialMenu::Activate()
 	if (RadialCtx->IsLeftClickHeld)
 	{
 		std::thread([this]() {
-			this->API->WndProc.SendToGameOnly(0, WM_LBUTTONUP, 0, MAKELPARAM(this->Origin.x, this->Origin.y));
+			this->API->WndProc_SendToGameOnly(0, WM_LBUTTONUP, 0, MAKELPARAM(this->Origin.x, this->Origin.y));
 			Sleep(10); /* this delay is needed in order to set the cursor after action cam has been toggled */
 			this->SetCursorPosition = GetCursorPosWR(this->Origin.x, this->Origin.y);
 			this->SetCursor = true;
@@ -437,7 +437,7 @@ bool CRadialMenu::Activate()
 	if (RadialCtx->IsRightClickHeld)
 	{
 		std::thread([this]() {
-			this->API->WndProc.SendToGameOnly(0, WM_RBUTTONUP, 0, MAKELPARAM(this->Origin.x, this->Origin.y));
+			this->API->WndProc_SendToGameOnly(0, WM_RBUTTONUP, 0, MAKELPARAM(this->Origin.x, this->Origin.y));
 			Sleep(10); /* this delay is needed in order to set the cursor after action cam has been toggled */
 			this->SetCursorPosition = GetCursorPosWR(this->Origin.x, this->Origin.y);
 			this->SetCursor = true;
@@ -472,7 +472,7 @@ void CRadialMenu::Release(ESelectionMode aReason)
 
 	if (this->WasActionCamActive && aReason != ESelectionMode::SingleItem)
 	{
-		this->API->GameBinds.InvokeAsync(EGameBinds_CameraActionMode, 10);
+		this->API->GameBinds_InvokeAsync(GB_CameraActionMode, 10);
 	}
 
 	this->WasActionCamActive = false;
@@ -598,17 +598,17 @@ void CRadialMenu::AddItem(std::string aName, unsigned int aColor, unsigned int a
 			std::filesystem::path iconPath = item->Icon.Value;
 			if (iconPath.is_relative())
 			{
-				APIDefs->Textures.LoadFromFile(item->Icon.Value.c_str(), (GW2Root / item->Icon.Value).string().c_str(), nullptr);
+				APIDefs->Textures_LoadFromFile(item->Icon.Value.c_str(), (GW2Root / item->Icon.Value).string().c_str(), nullptr);
 			}
 			else
 			{
-				APIDefs->Textures.LoadFromFile(item->Icon.Value.c_str(), item->Icon.Value.c_str(), nullptr);
+				APIDefs->Textures_LoadFromFile(item->Icon.Value.c_str(), item->Icon.Value.c_str(), nullptr);
 			}
 			break;
 		}
 		case EIconType::URL:
 		{
-			this->API->Textures.LoadFromURL(item->Icon.Value.c_str(), URL::GetBase(item->Icon.Value).c_str(), URL::GetEndpoint(item->Icon.Value).c_str(), nullptr);
+			this->API->Textures_LoadFromURL(item->Icon.Value.c_str(), URL::GetBase(item->Icon.Value).c_str(), URL::GetEndpoint(item->Icon.Value).c_str(), nullptr);
 			break;
 		}
 	}
@@ -1046,37 +1046,37 @@ void CRadialMenu::LoadSegmentTexture()
 				switch (this->DrawnItems.size())
 				{
 					case 2:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR2", TEX_MW_1_SELECTOR2, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR2", TEX_MW_1_SELECTOR2, this->Module);
 						break;
 					case 3:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR3", TEX_MW_1_SELECTOR3, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR3", TEX_MW_1_SELECTOR3, this->Module);
 						break;
 					case 4:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR4", TEX_MW_1_SELECTOR4, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR4", TEX_MW_1_SELECTOR4, this->Module);
 						break;
 					case 5:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR5", TEX_MW_1_SELECTOR5, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR5", TEX_MW_1_SELECTOR5, this->Module);
 						break;
 					case 6:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR6", TEX_MW_1_SELECTOR6, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR6", TEX_MW_1_SELECTOR6, this->Module);
 						break;
 					case 7:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR7", TEX_MW_1_SELECTOR7, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR7", TEX_MW_1_SELECTOR7, this->Module);
 						break;
 					case 8:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR8", TEX_MW_1_SELECTOR8, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR8", TEX_MW_1_SELECTOR8, this->Module);
 						break;
 					case 9:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR9", TEX_MW_1_SELECTOR9, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR9", TEX_MW_1_SELECTOR9, this->Module);
 						break;
 					case 10:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR10", TEX_MW_1_SELECTOR10, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR10", TEX_MW_1_SELECTOR10, this->Module);
 						break;
 					case 11:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR11", TEX_MW_1_SELECTOR11, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR11", TEX_MW_1_SELECTOR11, this->Module);
 						break;
 					case 12:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_1_SELECTOR12", TEX_MW_1_SELECTOR12, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_1_SELECTOR12", TEX_MW_1_SELECTOR12, this->Module);
 						break;
 				}
 				break;
@@ -1086,37 +1086,37 @@ void CRadialMenu::LoadSegmentTexture()
 				switch (this->DrawnItems.size())
 				{
 					case 2:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR2", TEX_MW_2_SELECTOR2, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR2", TEX_MW_2_SELECTOR2, this->Module);
 						break;
 					case 3:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR3", TEX_MW_2_SELECTOR3, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR3", TEX_MW_2_SELECTOR3, this->Module);
 						break;
 					case 4:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR4", TEX_MW_2_SELECTOR4, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR4", TEX_MW_2_SELECTOR4, this->Module);
 						break;
 					case 5:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR5", TEX_MW_2_SELECTOR5, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR5", TEX_MW_2_SELECTOR5, this->Module);
 						break;
 					case 6:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR6", TEX_MW_2_SELECTOR6, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR6", TEX_MW_2_SELECTOR6, this->Module);
 						break;
 					case 7:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR7", TEX_MW_2_SELECTOR7, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR7", TEX_MW_2_SELECTOR7, this->Module);
 						break;
 					case 8:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR8", TEX_MW_2_SELECTOR8, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR8", TEX_MW_2_SELECTOR8, this->Module);
 						break;
 					case 9:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR9", TEX_MW_2_SELECTOR9, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR9", TEX_MW_2_SELECTOR9, this->Module);
 						break;
 					case 10:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR10", TEX_MW_2_SELECTOR10, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR10", TEX_MW_2_SELECTOR10, this->Module);
 						break;
 					case 11:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR11", TEX_MW_2_SELECTOR11, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR11", TEX_MW_2_SELECTOR11, this->Module);
 						break;
 					case 12:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_2_SELECTOR12", TEX_MW_2_SELECTOR12, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_2_SELECTOR12", TEX_MW_2_SELECTOR12, this->Module);
 						break;
 				}
 				break;
@@ -1127,37 +1127,37 @@ void CRadialMenu::LoadSegmentTexture()
 				switch (this->DrawnItems.size())
 				{
 					case 2:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR2", TEX_MW_3_SELECTOR2, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR2", TEX_MW_3_SELECTOR2, this->Module);
 						break;
 					case 3:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR3", TEX_MW_3_SELECTOR3, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR3", TEX_MW_3_SELECTOR3, this->Module);
 						break;
 					case 4:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR4", TEX_MW_3_SELECTOR4, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR4", TEX_MW_3_SELECTOR4, this->Module);
 						break;
 					case 5:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR5", TEX_MW_3_SELECTOR5, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR5", TEX_MW_3_SELECTOR5, this->Module);
 						break;
 					case 6:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR6", TEX_MW_3_SELECTOR6, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR6", TEX_MW_3_SELECTOR6, this->Module);
 						break;
 					case 7:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR7", TEX_MW_3_SELECTOR7, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR7", TEX_MW_3_SELECTOR7, this->Module);
 						break;
 					case 8:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR8", TEX_MW_3_SELECTOR8, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR8", TEX_MW_3_SELECTOR8, this->Module);
 						break;
 					case 9:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR9", TEX_MW_3_SELECTOR9, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR9", TEX_MW_3_SELECTOR9, this->Module);
 						break;
 					case 10:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR10", TEX_MW_3_SELECTOR10, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR10", TEX_MW_3_SELECTOR10, this->Module);
 						break;
 					case 11:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR11", TEX_MW_3_SELECTOR11, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR11", TEX_MW_3_SELECTOR11, this->Module);
 						break;
 					case 12:
-						this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MW_3_SELECTOR12", TEX_MW_3_SELECTOR12, this->Module);
+						this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MW_3_SELECTOR12", TEX_MW_3_SELECTOR12, this->Module);
 						break;
 				}
 				break;
@@ -1169,25 +1169,25 @@ void CRadialMenu::LoadSegmentTexture()
 		switch (this->DrawnItems.size())
 		{
 		case 2:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR2", TEX_MWS_SELECTOR2, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR2", TEX_MWS_SELECTOR2, this->Module);
 			break;
 		case 3:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR3", TEX_MWS_SELECTOR3, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR3", TEX_MWS_SELECTOR3, this->Module);
 			break;
 		case 4:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR4", TEX_MWS_SELECTOR4, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR4", TEX_MWS_SELECTOR4, this->Module);
 			break;
 		case 5:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR5", TEX_MWS_SELECTOR5, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR5", TEX_MWS_SELECTOR5, this->Module);
 			break;
 		case 6:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR6", TEX_MWS_SELECTOR6, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR6", TEX_MWS_SELECTOR6, this->Module);
 			break;
 		case 7:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR7", TEX_MWS_SELECTOR7, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR7", TEX_MWS_SELECTOR7, this->Module);
 			break;
 		case 8:
-			this->SegmentTexture = this->API->Textures.GetOrCreateFromResource("TEX_MWS_SELECTOR8", TEX_MWS_SELECTOR8, this->Module);
+			this->SegmentTexture = this->API->Textures_GetOrCreateFromResource("TEX_MWS_SELECTOR8", TEX_MWS_SELECTOR8, this->Module);
 			break;
 		}
 	}

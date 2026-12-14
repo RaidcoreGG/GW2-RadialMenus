@@ -43,8 +43,8 @@ class CItemProcessor
 	bool                    IsCancelled        = false;
 	bool                    IsExecuting        = false;
 
-	Texture*                WidgetBase         = nullptr;
-	Texture*                WidgetFallbackIcon = nullptr;
+	Texture_t*                WidgetBase         = nullptr;
+	Texture_t*                WidgetFallbackIcon = nullptr;
 
 	void Process();
 

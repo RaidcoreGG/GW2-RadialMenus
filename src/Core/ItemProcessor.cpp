@@ -90,7 +90,7 @@ void CItemProcessor::Render()
 		}
 
 		bool useFallback = this->ActiveItem.Icon.Type == EIconType::None || this->ActiveItem.Icon.Value.empty();
-		Texture* icon = !useFallback ? this->ActiveItem.Icon.Texture : this->WidgetFallbackIcon;
+		Texture_t* icon = !useFallback ? this->ActiveItem.Icon.Texture : this->WidgetFallbackIcon;
 
 		if (icon)
 		{
@@ -111,7 +111,7 @@ void CItemProcessor::Render()
 			}
 			else
 			{
-				this->WidgetBase = APIDefs->Textures.GetOrCreateFromResource("TEX_RADIALWIDGET_BASE", TEX_WIDGET_BASE, SelfModule);
+				this->WidgetBase = APIDefs->Textures_GetOrCreateFromResource("TEX_RADIALWIDGET_BASE", TEX_WIDGET_BASE, SelfModule);
 			}
 
 			ImGui::SetCursorPos(iconPos);
@@ -148,7 +148,7 @@ void CItemProcessor::Render()
 				this->ActiveItem.Icon.Value = {};
 			}
 
-			this->WidgetFallbackIcon = APIDefs->Textures.GetOrCreateFromResource("ICON_RADIALWIDGET_FALLBACK", ICON_FALLBACK, SelfModule);
+			this->WidgetFallbackIcon = APIDefs->Textures_GetOrCreateFromResource("ICON_RADIALWIDGET_FALLBACK", ICON_FALLBACK, SelfModule);
 		}
 	}
 	ImGui::End();
@@ -270,7 +270,7 @@ void CItemProcessor::AwaitActivation()
 	if (this->ElapsedTime > this->ActiveItem.ActivationTimeout * 1000)
 	{
 		std::string str = String::Format("Cancelled activation of %s after waiting for %d seconds.", this->ActiveItem.Identifier.c_str(), this->ActiveItem.ActivationTimeout);
-		APIDefs->UI.SendAlert(str.c_str());
+		APIDefs->GUI_SendAlert(str.c_str());
 		this->IsCancelled = true;
 		return;
 	}
@@ -303,36 +303,36 @@ void CItemProcessor::ExecuteActiveActions()
 			case EActionType::InputBind:
 			{
 				ActionGeneric* action = (ActionGeneric*)act;
-				APIDefs->InputBinds.Invoke(action->Identifier.c_str(), false);
-				APIDefs->InputBinds.Invoke(action->Identifier.c_str(), true);
+				APIDefs->InputBinds_Invoke(action->Identifier.c_str(), false);
+				APIDefs->InputBinds_Invoke(action->Identifier.c_str(), true);
 				break;
 			}
 			case EActionType::GameInputBind:
 			{
 				ActionGameInputBind* action = (ActionGameInputBind*)act;
 
-				APIDefs->GameBinds.Press(action->Identifier);
+				APIDefs->GameBinds_Press(action->Identifier);
 				Sleep(100);
-				APIDefs->GameBinds.Release(action->Identifier);
+				APIDefs->GameBinds_Release(action->Identifier);
 
 				break;
 			}
 			case EActionType::GameInputBindPress:
 			{
 				ActionGameInputBind* action = (ActionGameInputBind*)act;
-				APIDefs->GameBinds.Press(action->Identifier);
+				APIDefs->GameBinds_Press(action->Identifier);
 				break;
 			}
 			case EActionType::GameInputBindRelease:
 			{
 				ActionGameInputBind* action = (ActionGameInputBind*)act;
-				APIDefs->GameBinds.Release(action->Identifier);
+				APIDefs->GameBinds_Release(action->Identifier);
 				break;
 			}
 			case EActionType::Event:
 			{
 				ActionGeneric* action = (ActionGeneric*)act;
-				APIDefs->Events.Raise(action->Identifier.c_str(), nullptr);
+				APIDefs->Events_Raise(action->Identifier.c_str(), nullptr);
 				break;
 			}
 			case EActionType::Delay:

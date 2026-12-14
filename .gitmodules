@@ -1,18 +1,18 @@
 [submodule "Scripts"]
 	path = Scripts
-	url = https://github.com/RaidcoreGG/RCGG-Scripts
+	url = https://github.com/RaidcoreGG/build-scripts
 [submodule "src/thirdparty/imgui"]
 	path = src/thirdparty/imgui
-	url = https://github.com/RaidcoreGG/imgui
+	url = https://github.com/RaidcoreGG/Nexus-imgui18000
 [submodule "src/thirdparty/Mumble"]
 	path = src/thirdparty/Mumble
-	url = https://github.com/RaidcoreGG/RCGG-lib-mumble-api/
+	url = https://github.com/RaidcoreGG/gw2-mumble-cpp
 [submodule "src/thirdparty/Nexus"]
 	path = src/thirdparty/Nexus
-	url = https://github.com/RaidcoreGG/RCGG-lib-nexus-api/
+	url = https://github.com/RaidcoreGG/Nexus-API
 [submodule "src/thirdparty/ImAnimate"]
 	path = src/thirdparty/ImAnimate
 	url = https://github.com/RaidcoreGG/ImAnimate
 [submodule "src/thirdparty/RTAPI"]
 	path = src/thirdparty/RTAPI
-	url = https://github.com/RaidcoreGG/GW2-RealTime-API-Releases
+	url = https://github.com/gwdevcommunity/GW2-RealTime-API-Releases

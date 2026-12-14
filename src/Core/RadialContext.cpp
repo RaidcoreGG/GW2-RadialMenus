@@ -35,14 +35,14 @@ static std::map<EGameBinds, std::vector<std::string>> UnboundKeys;
 
 void GameBindSelectable(ActionBase* aAction, const char* aLabel, EGameBinds aGameBind)
 {
-	bool isBound = APIDefs->GameBinds.IsBound(aGameBind);
+	bool isBound = APIDefs->GameBinds_IsBound(aGameBind);
 
 	if (!isBound)
 	{
 		ImGui::PushStyleColor(ImGuiCol_Text, (ImVec4)ImColor(255, 255, 0, 255));
 	}
 
-	if (ImGui::Selectable((APIDefs->Localization.Translate(aLabel) + ("##" + std::to_string(aGameBind))).c_str()))
+	if (ImGui::Selectable((APIDefs->Localization_Translate(aLabel) + ("##" + std::to_string(aGameBind))).c_str()))
 	{
 		((ActionGameInputBind*)aAction)->Identifier = aGameBind;
 		HasChanges = true;
@@ -60,211 +60,211 @@ std::string GameBindToString(EGameBinds aGameBind)
 	static std::map<EGameBinds, std::string> LookupTable =
 	{
 		// Movement
-		{ EGameBinds_MoveForward, "((MoveForward))" },
-		{ EGameBinds_MoveBackward, "((MoveBackward))" },
-		{ EGameBinds_MoveLeft, "((MoveLeft))" },
-		{ EGameBinds_MoveRight, "((MoveRight))" },
-		{ EGameBinds_MoveTurnLeft, "((MoveTurnLeft))" },
-		{ EGameBinds_MoveTurnRight, "((MoveTurnRight))" },
-		{ EGameBinds_MoveDodge, "((MoveDodge))" },
-		{ EGameBinds_MoveAutoRun, "((MoveAutoRun))" },
-		{ EGameBinds_MoveWalk, "((MoveWalk))" },
-		{ EGameBinds_MoveJump_SwimUp_FlyUp, "((MoveJump))"},
-		{ EGameBinds_MoveSwimDown_FlyDown, "((MoveSwimDown))" },
-		{ EGameBinds_MoveAboutFace, "((MoveAboutFace))" },
+		{ GB_MoveForward, "((MoveForward))" },
+		{ GB_MoveBackward, "((MoveBackward))" },
+		{ GB_MoveLeft, "((MoveLeft))" },
+		{ GB_MoveRight, "((MoveRight))" },
+		{ GB_MoveTurnLeft, "((MoveTurnLeft))" },
+		{ GB_MoveTurnRight, "((MoveTurnRight))" },
+		{ GB_MoveDodge, "((MoveDodge))" },
+		{ GB_MoveAutoRun, "((MoveAutoRun))" },
+		{ GB_MoveWalk, "((MoveWalk))" },
+		{ GB_MoveJump_SwimUp_FlyUp, "((MoveJump))"},
+		{ GB_MoveSwimDown_FlyDown, "((MoveSwimDown))" },
+		{ GB_MoveAboutFace, "((MoveAboutFace))" },
 
 		// Skills
-		{ EGameBinds_SkillWeaponSwap, "((SkillWeaponSwap))" },
-		{ EGameBinds_SkillWeapon1, "((SkillWeapon1))" },
-		{ EGameBinds_SkillWeapon2, "((SkillWeapon2))" },
-		{ EGameBinds_SkillWeapon3, "((SkillWeapon3))" },
-		{ EGameBinds_SkillWeapon4, "((SkillWeapon4))" },
-		{ EGameBinds_SkillWeapon5, "((SkillWeapon5))" },
-		{ EGameBinds_SkillHeal, "((SkillHeal))" },
-		{ EGameBinds_SkillUtility1, "((SkillUtility1))" },
-		{ EGameBinds_SkillUtility2, "((SkillUtility2))" },
-		{ EGameBinds_SkillUtility3, "((SkillUtility3))" },
-		{ EGameBinds_SkillElite, "((SkillElite))" },
-		{ EGameBinds_SkillProfession1, "((SkillProfession1))" },
-		{ EGameBinds_SkillProfession2, "((SkillProfession2))" },
-		{ EGameBinds_SkillProfession3, "((SkillProfession3))" },
-		{ EGameBinds_SkillProfession4, "((SkillProfession4))" },
-		{ EGameBinds_SkillProfession5, "((SkillProfession5))" },
-		{ EGameBinds_SkillProfession6, "((SkillProfession6))" },
-		{ EGameBinds_SkillProfession7, "((SkillProfession7))" },
-		{ EGameBinds_SkillSpecialAction, "((SkillSpecialAction))" },
+		{ GB_SkillWeaponSwap, "((SkillWeaponSwap))" },
+		{ GB_SkillWeapon1, "((SkillWeapon1))" },
+		{ GB_SkillWeapon2, "((SkillWeapon2))" },
+		{ GB_SkillWeapon3, "((SkillWeapon3))" },
+		{ GB_SkillWeapon4, "((SkillWeapon4))" },
+		{ GB_SkillWeapon5, "((SkillWeapon5))" },
+		{ GB_SkillHeal, "((SkillHeal))" },
+		{ GB_SkillUtility1, "((SkillUtility1))" },
+		{ GB_SkillUtility2, "((SkillUtility2))" },
+		{ GB_SkillUtility3, "((SkillUtility3))" },
+		{ GB_SkillElite, "((SkillElite))" },
+		{ GB_SkillProfession1, "((SkillProfession1))" },
+		{ GB_SkillProfession2, "((SkillProfession2))" },
+		{ GB_SkillProfession3, "((SkillProfession3))" },
+		{ GB_SkillProfession4, "((SkillProfession4))" },
+		{ GB_SkillProfession5, "((SkillProfession5))" },
+		{ GB_SkillProfession6, "((SkillProfession6))" },
+		{ GB_SkillProfession7, "((SkillProfession7))" },
+		{ GB_SkillSpecialAction, "((SkillSpecialAction))" },
 
 		// Targeting
-		{ EGameBinds_TargetAlert, "((TargetAlert))" },
-		{ EGameBinds_TargetCall, "((TargetCall))" },
-		{ EGameBinds_TargetTake, "((TargetTake))" },
-		{ EGameBinds_TargetCallLocal, "((TargetCallLocal))" },
-		{ EGameBinds_TargetTakeLocal, "((TargetTakeLocal))" },
-		{ EGameBinds_TargetEnemyNearest, "((TargetEnemyNearest))" },
-		{ EGameBinds_TargetEnemyNext, "((TargetEnemyNext))" },
-		{ EGameBinds_TargetEnemyPrev, "((TargetEnemyPrev))" },
-		{ EGameBinds_TargetAllyNearest, "((TargetAllyNearest))" },
-		{ EGameBinds_TargetAllyNext, "((TargetAllyNext))" },
-		{ EGameBinds_TargetAllyPrev, "((TargetAllyPrev))" },
-		{ EGameBinds_TargetLock, "((TargetLock))" },
-		{ EGameBinds_TargetSnapGroundTarget, "((TargetSnapGroundTarget))" },
-		{ EGameBinds_TargetSnapGroundTargetToggle, "((TargetSnapGroundTargetToggle))" },
-		{ EGameBinds_TargetAutoTargetingDisable, "((TargetAutoTargetingDisable))" },
-		{ EGameBinds_TargetAutoTargetingToggle, "((TargetAutoTargetingToggle))" },
-		{ EGameBinds_TargetAllyTargetingMode, "((TargetAllyTargetingMode))" },
-		{ EGameBinds_TargetAllyTargetingModeToggle, "((TargetAllyTargetingModeToggle))" },
+		{ GB_TargetAlert, "((TargetAlert))" },
+		{ GB_TargetCall, "((TargetCall))" },
+		{ GB_TargetTake, "((TargetTake))" },
+		{ GB_TargetCallLocal, "((TargetCallLocal))" },
+		{ GB_TargetTakeLocal, "((TargetTakeLocal))" },
+		{ GB_TargetEnemyNearest, "((TargetEnemyNearest))" },
+		{ GB_TargetEnemyNext, "((TargetEnemyNext))" },
+		{ GB_TargetEnemyPrev, "((TargetEnemyPrev))" },
+		{ GB_TargetAllyNearest, "((TargetAllyNearest))" },
+		{ GB_TargetAllyNext, "((TargetAllyNext))" },
+		{ GB_TargetAllyPrev, "((TargetAllyPrev))" },
+		{ GB_TargetLock, "((TargetLock))" },
+		{ GB_TargetSnapGroundTarget, "((TargetSnapGroundTarget))" },
+		{ GB_TargetSnapGroundTargetToggle, "((TargetSnapGroundTargetToggle))" },
+		{ GB_TargetAutoTargetingDisable, "((TargetAutoTargetingDisable))" },
+		{ GB_TargetAutoTargetingToggle, "((TargetAutoTargetingToggle))" },
+		{ GB_TargetAllyTargetingMode, "((TargetAllyTargetingMode))" },
+		{ GB_TargetAllyTargetingModeToggle, "((TargetAllyTargetingModeToggle))" },
 
 		// UI Binds
-		{ EGameBinds_UiCommerce, "((UiCommerce))" }, // TradingPost
-		{ EGameBinds_UiContacts, "((UiContacts))" },
-		{ EGameBinds_UiGuild, "((UiGuild))" },
-		{ EGameBinds_UiHero, "((UiHero))" },
-		{ EGameBinds_UiInventory, "((UiInventory))" },
-		{ EGameBinds_UiKennel, "((UiKennel))" }, // Pets
-		{ EGameBinds_UiLogout, "((UiLogout))" },
-		{ EGameBinds_UiMail, "((UiMail))" },
-		{ EGameBinds_UiOptions, "((UiOptions))" },
-		{ EGameBinds_UiParty, "((UiParty))" },
-		{ EGameBinds_UiPvp, "((UiPvp))" },
-		{ EGameBinds_UiPvpBuild, "((UiPvpBuild))" },
-		{ EGameBinds_UiScoreboard, "((UiScoreboard))" },
-		{ EGameBinds_UiSeasonalObjectivesShop, "((UiSeasonalObjectivesShop))" }, // Wizard's Vault
-		{ EGameBinds_UiInformation, "((UiInformation))" },
-		{ EGameBinds_UiChatToggle, "((UiChatToggle))" },
-		{ EGameBinds_UiChatCommand, "((UiChatCommand))" },
-		{ EGameBinds_UiChatFocus, "((UiChatFocus))" },
-		{ EGameBinds_UiChatReply, "((UiChatReply))" },
-		{ EGameBinds_UiToggle, "((UiToggle))" },
-		{ EGameBinds_UiSquadBroadcastChatToggle, "((UiSquadBroadcastChatToggle))" },
-		{ EGameBinds_UiSquadBroadcastChatCommand, "((UiSquadBroadcastChatCommand))" },
-		{ EGameBinds_UiSquadBroadcastChatFocus, "((UiSquadBroadcastChatFocus))" },
+		{ GB_UiCommerce, "((UiCommerce))" }, // TradingPost
+		{ GB_UiContacts, "((UiContacts))" },
+		{ GB_UiGuild, "((UiGuild))" },
+		{ GB_UiHero, "((UiHero))" },
+		{ GB_UiInventory, "((UiInventory))" },
+		{ GB_UiKennel, "((UiKennel))" }, // Pets
+		{ GB_UiLogout, "((UiLogout))" },
+		{ GB_UiMail, "((UiMail))" },
+		{ GB_UiOptions, "((UiOptions))" },
+		{ GB_UiParty, "((UiParty))" },
+		{ GB_UiPvp, "((UiPvp))" },
+		{ GB_UiPvpBuild, "((UiPvpBuild))" },
+		{ GB_UiScoreboard, "((UiScoreboard))" },
+		{ GB_UiSeasonalObjectivesShop, "((UiSeasonalObjectivesShop))" }, // Wizard's Vault
+		{ GB_UiInformation, "((UiInformation))" },
+		{ GB_UiChatToggle, "((UiChatToggle))" },
+		{ GB_UiChatCommand, "((UiChatCommand))" },
+		{ GB_UiChatFocus, "((UiChatFocus))" },
+		{ GB_UiChatReply, "((UiChatReply))" },
+		{ GB_UiToggle, "((UiToggle))" },
+		{ GB_UiSquadBroadcastChatToggle, "((UiSquadBroadcastChatToggle))" },
+		{ GB_UiSquadBroadcastChatCommand, "((UiSquadBroadcastChatCommand))" },
+		{ GB_UiSquadBroadcastChatFocus, "((UiSquadBroadcastChatFocus))" },
 
 		// Camera
-		{ EGameBinds_CameraFree, "((CameraFree))" },
-		{ EGameBinds_CameraZoomIn, "((CameraZoomIn))" },
-		{ EGameBinds_CameraZoomOut, "((CameraZoomOut))" },
-		{ EGameBinds_CameraReverse, "((CameraReverse))" },
-		{ EGameBinds_CameraActionMode, "((CameraActionMode))" },
-		{ EGameBinds_CameraActionModeDisable, "((CameraActionModeDisable))" },
+		{ GB_CameraFree, "((CameraFree))" },
+		{ GB_CameraZoomIn, "((CameraZoomIn))" },
+		{ GB_CameraZoomOut, "((CameraZoomOut))" },
+		{ GB_CameraReverse, "((CameraReverse))" },
+		{ GB_CameraActionMode, "((CameraActionMode))" },
+		{ GB_CameraActionModeDisable, "((CameraActionModeDisable))" },
 
 		// Screenshots
-		{ EGameBinds_ScreenshotNormal, "((ScreenshotNormal))" },
-		{ EGameBinds_ScreenshotStereoscopic, "((ScreenshotStereoscopic))" },
+		{ GB_ScreenshotNormal, "((ScreenshotNormal))" },
+		{ GB_ScreenshotStereoscopic, "((ScreenshotStereoscopic))" },
 
 		// Map
-		{ EGameBinds_MapToggle, "((MapToggle))" },
-		{ EGameBinds_MapFocusPlayer, "((MapFocusPlayer))" },
-		{ EGameBinds_MapFloorDown, "((MapFloorDown))" },
-		{ EGameBinds_MapFloorUp, "((MapFloorUp))" },
-		{ EGameBinds_MapZoomIn, "((MapZoomIn))" },
-		{ EGameBinds_MapZoomOut, "((MapZoomOut))" },
+		{ GB_MapToggle, "((MapToggle))" },
+		{ GB_MapFocusPlayer, "((MapFocusPlayer))" },
+		{ GB_MapFloorDown, "((MapFloorDown))" },
+		{ GB_MapFloorUp, "((MapFloorUp))" },
+		{ GB_MapZoomIn, "((MapZoomIn))" },
+		{ GB_MapZoomOut, "((MapZoomOut))" },
 
 		// Mounts
-		{ EGameBinds_SpumoniToggle, "((SpumoniToggle))" },
-		{ EGameBinds_SpumoniMovement, "((SpumoniMovement))" },
-		{ EGameBinds_SpumoniSecondaryMovement, "((SpumoniSecondaryMovement))" },
-		{ EGameBinds_SpumoniMAM01, "((SpumoniMAM01))" }, // Raptor
-		{ EGameBinds_SpumoniMAM02, "((SpumoniMAM02))" }, // Springer
-		{ EGameBinds_SpumoniMAM03, "((SpumoniMAM03))" }, // Skimmer
-		{ EGameBinds_SpumoniMAM04, "((SpumoniMAM04))" }, // Jackal
-		{ EGameBinds_SpumoniMAM05, "((SpumoniMAM05))" }, // Griffon
-		{ EGameBinds_SpumoniMAM06, "((SpumoniMAM06))" }, // RollerBeetle
-		{ EGameBinds_SpumoniMAM07, "((SpumoniMAM07))" }, // Warclaw
-		{ EGameBinds_SpumoniMAM08, "((SpumoniMAM08))" }, // Skyscale
-		{ EGameBinds_SpumoniMAM09, "((SpumoniMAM09))" }, // SiegeTurtle
+		{ GB_SpumoniToggle, "((SpumoniToggle))" },
+		{ GB_SpumoniMovement, "((SpumoniMovement))" },
+		{ GB_SpumoniSecondaryMovement, "((SpumoniSecondaryMovement))" },
+		{ GB_SpumoniMAM01, "((SpumoniMAM01))" }, // Raptor
+		{ GB_SpumoniMAM02, "((SpumoniMAM02))" }, // Springer
+		{ GB_SpumoniMAM03, "((SpumoniMAM03))" }, // Skimmer
+		{ GB_SpumoniMAM04, "((SpumoniMAM04))" }, // Jackal
+		{ GB_SpumoniMAM05, "((SpumoniMAM05))" }, // Griffon
+		{ GB_SpumoniMAM06, "((SpumoniMAM06))" }, // RollerBeetle
+		{ GB_SpumoniMAM07, "((SpumoniMAM07))" }, // Warclaw
+		{ GB_SpumoniMAM08, "((SpumoniMAM08))" }, // Skyscale
+		{ GB_SpumoniMAM09, "((SpumoniMAM09))" }, // SiegeTurtle
 
 		// Spectator Binds
-		{ EGameBinds_SpectatorNearestFixed, "((SpectatorNearestFixed))" },
-		{ EGameBinds_SpectatorNearestPlayer, "((SpectatorNearestPlayer))" },
-		{ EGameBinds_SpectatorPlayerRed1, "((SpectatorPlayerRed1))" },
-		{ EGameBinds_SpectatorPlayerRed2, "((SpectatorPlayerRed2))" },
-		{ EGameBinds_SpectatorPlayerRed3, "((SpectatorPlayerRed3))" },
-		{ EGameBinds_SpectatorPlayerRed4, "((SpectatorPlayerRed4))" },
-		{ EGameBinds_SpectatorPlayerRed5, "((SpectatorPlayerRed5))" },
-		{ EGameBinds_SpectatorPlayerBlue1, "((SpectatorPlayerBlue1))" },
-		{ EGameBinds_SpectatorPlayerBlue2, "((SpectatorPlayerBlue2))" },
-		{ EGameBinds_SpectatorPlayerBlue3, "((SpectatorPlayerBlue3))" },
-		{ EGameBinds_SpectatorPlayerBlue4, "((SpectatorPlayerBlue4))" },
-		{ EGameBinds_SpectatorPlayerBlue5, "((SpectatorPlayerBlue5))" },
-		{ EGameBinds_SpectatorFreeCamera, "((SpectatorFreeCamera))" },
-		{ EGameBinds_SpectatorFreeCameraMode, "((SpectatorFreeCameraMode))" },
-		{ EGameBinds_SpectatorFreeMoveForward, "((SpectatorFreeMoveForward))" },
-		{ EGameBinds_SpectatorFreeMoveBackward, "((SpectatorFreeMoveBackward))" },
-		{ EGameBinds_SpectatorFreeMoveLeft, "((SpectatorFreeMoveLeft))" },
-		{ EGameBinds_SpectatorFreeMoveRight, "((SpectatorFreeMoveRight))" },
-		{ EGameBinds_SpectatorFreeMoveUp, "((SpectatorFreeMoveUp))" },
-		{ EGameBinds_SpectatorFreeMoveDown, "((SpectatorFreeMoveDown))" },
+		{ GB_SpectatorNearestFixed, "((SpectatorNearestFixed))" },
+		{ GB_SpectatorNearestPlayer, "((SpectatorNearestPlayer))" },
+		{ GB_SpectatorPlayerRed1, "((SpectatorPlayerRed1))" },
+		{ GB_SpectatorPlayerRed2, "((SpectatorPlayerRed2))" },
+		{ GB_SpectatorPlayerRed3, "((SpectatorPlayerRed3))" },
+		{ GB_SpectatorPlayerRed4, "((SpectatorPlayerRed4))" },
+		{ GB_SpectatorPlayerRed5, "((SpectatorPlayerRed5))" },
+		{ GB_SpectatorPlayerBlue1, "((SpectatorPlayerBlue1))" },
+		{ GB_SpectatorPlayerBlue2, "((SpectatorPlayerBlue2))" },
+		{ GB_SpectatorPlayerBlue3, "((SpectatorPlayerBlue3))" },
+		{ GB_SpectatorPlayerBlue4, "((SpectatorPlayerBlue4))" },
+		{ GB_SpectatorPlayerBlue5, "((SpectatorPlayerBlue5))" },
+		{ GB_SpectatorFreeCamera, "((SpectatorFreeCamera))" },
+		{ GB_SpectatorFreeCameraMode, "((SpectatorFreeCameraMode))" },
+		{ GB_SpectatorFreeMoveForward, "((SpectatorFreeMoveForward))" },
+		{ GB_SpectatorFreeMoveBackward, "((SpectatorFreeMoveBackward))" },
+		{ GB_SpectatorFreeMoveLeft, "((SpectatorFreeMoveLeft))" },
+		{ GB_SpectatorFreeMoveRight, "((SpectatorFreeMoveRight))" },
+		{ GB_SpectatorFreeMoveUp, "((SpectatorFreeMoveUp))" },
+		{ GB_SpectatorFreeMoveDown, "((SpectatorFreeMoveDown))" },
 
 		// Squad Markers
-		{ EGameBinds_SquadMarkerPlaceWorld1, "((SquadMarkerPlaceWorld1))" }, // Arrow
-		{ EGameBinds_SquadMarkerPlaceWorld2, "((SquadMarkerPlaceWorld2))" }, // Circle
-		{ EGameBinds_SquadMarkerPlaceWorld3, "((SquadMarkerPlaceWorld3))" }, // Heart
-		{ EGameBinds_SquadMarkerPlaceWorld4, "((SquadMarkerPlaceWorld4))" }, // Square
-		{ EGameBinds_SquadMarkerPlaceWorld5, "((SquadMarkerPlaceWorld5))" }, // Star
-		{ EGameBinds_SquadMarkerPlaceWorld6, "((SquadMarkerPlaceWorld6))" }, // Swirl
-		{ EGameBinds_SquadMarkerPlaceWorld7, "((SquadMarkerPlaceWorld7))" }, // Triangle
-		{ EGameBinds_SquadMarkerPlaceWorld8, "((SquadMarkerPlaceWorld8))" }, // Cross
-		{ EGameBinds_SquadMarkerClearAllWorld, "((SquadMarkerClearAllWorld))" },
-		{ EGameBinds_SquadMarkerSetAgent1, "((SquadMarkerSetAgent1))" }, // Arrow
-		{ EGameBinds_SquadMarkerSetAgent2, "((SquadMarkerSetAgent2))" }, // Circle
-		{ EGameBinds_SquadMarkerSetAgent3, "((SquadMarkerSetAgent3))" }, // Heart
-		{ EGameBinds_SquadMarkerSetAgent4, "((SquadMarkerSetAgent4))" }, // Square
-		{ EGameBinds_SquadMarkerSetAgent5, "((SquadMarkerSetAgent5))" }, // Star
-		{ EGameBinds_SquadMarkerSetAgent6, "((SquadMarkerSetAgent6))" }, // Swirl
-		{ EGameBinds_SquadMarkerSetAgent7, "((SquadMarkerSetAgent7))" }, // Triangle
-		{ EGameBinds_SquadMarkerSetAgent8, "((SquadMarkerSetAgent8))" }, // Cross
-		{ EGameBinds_SquadMarkerClearAllAgent, "((SquadMarkerClearAllAgent))" },
+		{ GB_SquadMarkerPlaceWorld1, "((SquadMarkerPlaceWorld1))" }, // Arrow
+		{ GB_SquadMarkerPlaceWorld2, "((SquadMarkerPlaceWorld2))" }, // Circle
+		{ GB_SquadMarkerPlaceWorld3, "((SquadMarkerPlaceWorld3))" }, // Heart
+		{ GB_SquadMarkerPlaceWorld4, "((SquadMarkerPlaceWorld4))" }, // Square
+		{ GB_SquadMarkerPlaceWorld5, "((SquadMarkerPlaceWorld5))" }, // Star
+		{ GB_SquadMarkerPlaceWorld6, "((SquadMarkerPlaceWorld6))" }, // Swirl
+		{ GB_SquadMarkerPlaceWorld7, "((SquadMarkerPlaceWorld7))" }, // Triangle
+		{ GB_SquadMarkerPlaceWorld8, "((SquadMarkerPlaceWorld8))" }, // Cross
+		{ GB_SquadMarkerClearAllWorld, "((SquadMarkerClearAllWorld))" },
+		{ GB_SquadMarkerSetAgent1, "((SquadMarkerSetAgent1))" }, // Arrow
+		{ GB_SquadMarkerSetAgent2, "((SquadMarkerSetAgent2))" }, // Circle
+		{ GB_SquadMarkerSetAgent3, "((SquadMarkerSetAgent3))" }, // Heart
+		{ GB_SquadMarkerSetAgent4, "((SquadMarkerSetAgent4))" }, // Square
+		{ GB_SquadMarkerSetAgent5, "((SquadMarkerSetAgent5))" }, // Star
+		{ GB_SquadMarkerSetAgent6, "((SquadMarkerSetAgent6))" }, // Swirl
+		{ GB_SquadMarkerSetAgent7, "((SquadMarkerSetAgent7))" }, // Triangle
+		{ GB_SquadMarkerSetAgent8, "((SquadMarkerSetAgent8))" }, // Cross
+		{ GB_SquadMarkerClearAllAgent, "((SquadMarkerClearAllAgent))" },
 
 		// Mastery Skills
-		{ EGameBinds_MasteryAccess, "((MasteryAccess))" },
-		{ EGameBinds_MasteryAccess01, "((MasteryAccess01))" }, // Fishing
-		{ EGameBinds_MasteryAccess02, "((MasteryAccess02))" }, // Skiff
-		{ EGameBinds_MasteryAccess03, "((MasteryAccess03))" }, // Jade Bot Waypoint
-		{ EGameBinds_MasteryAccess04, "((MasteryAccess04))" }, // Rift Scan
-		{ EGameBinds_MasteryAccess05, "((MasteryAccess05))" }, // Skyscale
-		{ EGameBinds_MasteryAccess06, "((MasteryAccess06))" }, // Homestead Doorway
+		{ GB_MasteryAccess, "((MasteryAccess))" },
+		{ GB_MasteryAccess01, "((MasteryAccess01))" }, // Fishing
+		{ GB_MasteryAccess02, "((MasteryAccess02))" }, // Skiff
+		{ GB_MasteryAccess03, "((MasteryAccess03))" }, // Jade Bot Waypoint
+		{ GB_MasteryAccess04, "((MasteryAccess04))" }, // Rift Scan
+		{ GB_MasteryAccess05, "((MasteryAccess05))" }, // Skyscale
+		{ GB_MasteryAccess06, "((MasteryAccess06))" }, // Homestead Doorway
 
 		// Miscellaneous Binds
-		{ EGameBinds_MiscAoELoot, "((MiscAoELoot))" },
-		{ EGameBinds_MiscInteract, "((MiscInteract))" },
-		{ EGameBinds_MiscShowEnemies, "((MiscShowEnemies))" },
-		{ EGameBinds_MiscShowAllies, "((MiscShowAllies))" },
-		{ EGameBinds_MiscCombatStance, "((MiscCombatStance))" }, // Stow/Draw
-		{ EGameBinds_MiscToggleLanguage, "((MiscToggleLanguage))" },
-		{ EGameBinds_MiscTogglePetCombat, "((MiscTogglePetCombat))" },
-		{ EGameBinds_MiscToggleFullScreen, "((MiscToggleFullScreen))" },
-		{ EGameBinds_MiscToggleDecorationMode, "((MiscToggleDecorationMode))" }, // Decoration Mode
+		{ GB_MiscAoELoot, "((MiscAoELoot))" },
+		{ GB_MiscInteract, "((MiscInteract))" },
+		{ GB_MiscShowEnemies, "((MiscShowEnemies))" },
+		{ GB_MiscShowAllies, "((MiscShowAllies))" },
+		{ GB_MiscCombatStance, "((MiscCombatStance))" }, // Stow/Draw
+		{ GB_MiscToggleLanguage, "((MiscToggleLanguage))" },
+		{ GB_MiscTogglePetCombat, "((MiscTogglePetCombat))" },
+		{ GB_MiscToggleFullScreen, "((MiscToggleFullScreen))" },
+		{ GB_MiscToggleDecorationMode, "((MiscToggleDecorationMode))" }, // Decoration Mode
 
 		// Toys/Novelties
-		{ EGameBinds_ToyUseDefault, "((ToyUseDefault))" },
-		{ EGameBinds_ToyUseSlot1, "((ToyUseSlot1))" }, // Chair
-		{ EGameBinds_ToyUseSlot2, "((ToyUseSlot2))" }, // Instrument
-		{ EGameBinds_ToyUseSlot3, "((ToyUseSlot3))" }, // Held Item
-		{ EGameBinds_ToyUseSlot4, "((ToyUseSlot4))" }, // Toy
-		{ EGameBinds_ToyUseSlot5, "((ToyUseSlot5))" }, // Tonic
+		{ GB_ToyUseDefault, "((ToyUseDefault))" },
+		{ GB_ToyUseSlot1, "((ToyUseSlot1))" }, // Chair
+		{ GB_ToyUseSlot2, "((ToyUseSlot2))" }, // Instrument
+		{ GB_ToyUseSlot3, "((ToyUseSlot3))" }, // Held Item
+		{ GB_ToyUseSlot4, "((ToyUseSlot4))" }, // Toy
+		{ GB_ToyUseSlot5, "((ToyUseSlot5))" }, // Tonic
 		//ToyUseSlot6 unused
 
 		// Build Templates
-		{ EGameBinds_Loadout1, "((Loadout1))" },
-		{ EGameBinds_Loadout2, "((Loadout2))" },
-		{ EGameBinds_Loadout3, "((Loadout3))" },
-		{ EGameBinds_Loadout4, "((Loadout4))" },
-		{ EGameBinds_Loadout5, "((Loadout5))" },
-		{ EGameBinds_Loadout6, "((Loadout6))" },
-		{ EGameBinds_Loadout7, "((Loadout7))" },
-		{ EGameBinds_Loadout8, "((Loadout8))" },
-		{ EGameBinds_Loadout9, "((Loadout9))" },
+		{ GB_Loadout1, "((Loadout1))" },
+		{ GB_Loadout2, "((Loadout2))" },
+		{ GB_Loadout3, "((Loadout3))" },
+		{ GB_Loadout4, "((Loadout4))" },
+		{ GB_Loadout5, "((Loadout5))" },
+		{ GB_Loadout6, "((Loadout6))" },
+		{ GB_Loadout7, "((Loadout7))" },
+		{ GB_Loadout8, "((Loadout8))" },
+		{ GB_Loadout9, "((Loadout9))" },
 
 		// Equipment Templates
-		{ EGameBinds_GearLoadout1, "((GearLoadout1))" },
-		{ EGameBinds_GearLoadout2, "((GearLoadout2))" },
-		{ EGameBinds_GearLoadout3, "((GearLoadout3))" },
-		{ EGameBinds_GearLoadout4, "((GearLoadout4))" },
-		{ EGameBinds_GearLoadout5, "((GearLoadout5))" },
-		{ EGameBinds_GearLoadout6, "((GearLoadout6))" },
-		{ EGameBinds_GearLoadout7, "((GearLoadout7))" },
-		{ EGameBinds_GearLoadout8, "((GearLoadout8))" },
-		{ EGameBinds_GearLoadout9, "((GearLoadout9))" }
+		{ GB_GearLoadout1, "((GearLoadout1))" },
+		{ GB_GearLoadout2, "((GearLoadout2))" },
+		{ GB_GearLoadout3, "((GearLoadout3))" },
+		{ GB_GearLoadout4, "((GearLoadout4))" },
+		{ GB_GearLoadout5, "((GearLoadout5))" },
+		{ GB_GearLoadout6, "((GearLoadout6))" },
+		{ GB_GearLoadout7, "((GearLoadout7))" },
+		{ GB_GearLoadout8, "((GearLoadout8))" },
+		{ GB_GearLoadout9, "((GearLoadout9))" }
 	};
 
 	return LookupTable[aGameBind];
@@ -573,39 +573,39 @@ void CRadialContext::CreateDefaultMountRadial()
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_RAPTOR.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_RAPTOR.png", ICON_RAPTOR, "PNG", true); }
 	mounts->AddItem("Raptor", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_RAPTOR.png");
-	mounts->AddItemAction("Raptor", EActionType::GameInputBind, EGameBinds_SpumoniMAM01);
+	mounts->AddItemAction("Raptor", EActionType::GameInputBind, GB_SpumoniMAM01);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_SPRINGER.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_SPRINGER.png", ICON_SPRINGER, "PNG", true); }
 	mounts->AddItem("Springer", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_SPRINGER.png");
-	mounts->AddItemAction("Springer", EActionType::GameInputBind, EGameBinds_SpumoniMAM02);
+	mounts->AddItemAction("Springer", EActionType::GameInputBind, GB_SpumoniMAM02);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_SKIMMER.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_SKIMMER.png", ICON_SKIMMER, "PNG", true); }
 	mounts->AddItem("Skimmer", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_SKIMMER.png");
-	mounts->AddItemAction("Skimmer", EActionType::GameInputBind, EGameBinds_SpumoniMAM03);
+	mounts->AddItemAction("Skimmer", EActionType::GameInputBind, GB_SpumoniMAM03);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_JACKAL.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_JACKAL.png", ICON_JACKAL, "PNG", true); }
 	mounts->AddItem("Jackal", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_JACKAL.png");
-	mounts->AddItemAction("Jackal", EActionType::GameInputBind, EGameBinds_SpumoniMAM04);
+	mounts->AddItemAction("Jackal", EActionType::GameInputBind, GB_SpumoniMAM04);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_GRIFFON.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_GRIFFON.png", ICON_GRIFFON, "PNG", true); }
 	mounts->AddItem("Griffon", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_GRIFFON.png");
-	mounts->AddItemAction("Griffon", EActionType::GameInputBind, EGameBinds_SpumoniMAM05);
+	mounts->AddItemAction("Griffon", EActionType::GameInputBind, GB_SpumoniMAM05);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_ROLLERBEETLE.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_ROLLERBEETLE.png", ICON_ROLLERBEETLE, "PNG", true); }
 	mounts->AddItem("Roller Beetle", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_ROLLERBEETLE.png");
-	mounts->AddItemAction("Roller Beetle", EActionType::GameInputBind, EGameBinds_SpumoniMAM06);
+	mounts->AddItemAction("Roller Beetle", EActionType::GameInputBind, GB_SpumoniMAM06);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_WARCLAW.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_WARCLAW.png", ICON_WARCLAW, "PNG", true); }
 	mounts->AddItem("Warclaw", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_WARCLAW.png");
-	mounts->AddItemAction("Warclaw", EActionType::GameInputBind, EGameBinds_SpumoniMAM07);
+	mounts->AddItemAction("Warclaw", EActionType::GameInputBind, GB_SpumoniMAM07);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_SKYSCALE.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_SKYSCALE.png", ICON_SKYSCALE, "PNG", true); }
 	mounts->AddItem("Skyscale", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_SKYSCALE.png");
-	mounts->AddItemAction("Skyscale", EActionType::GameInputBind, EGameBinds_SpumoniMAM08);
+	mounts->AddItemAction("Skyscale", EActionType::GameInputBind, GB_SpumoniMAM08);
 
 	if (!std::filesystem::exists(IconsDirectory / "ICON_SIEGETURTLE.png")) { Resources::Unpack(SelfModule, IconsDirectory / "ICON_SIEGETURTLE.png", ICON_SIEGETURTLE, "PNG", true); }
 	mounts->AddItem("Siege Turtle", col, colHov, EIconType::File, "addons\\RadialMenus\\icons\\ICON_SIEGETURTLE.png");
-	mounts->AddItemAction("Siege Turtle", EActionType::GameInputBind, EGameBinds_SpumoniMAM09);
+	mounts->AddItemAction("Siege Turtle", EActionType::GameInputBind, GB_SpumoniMAM09);
 
 	this->Save();
 }
@@ -776,7 +776,7 @@ void CRadialContext::RenderEditorTab()
 			/* check all binds again */
 			for (auto& [bind, users] : UnboundKeys)
 			{
-				if (APIDefs->GameBinds.IsBound(bind))
+				if (APIDefs->GameBinds_IsBound(bind))
 				{
 					ukerase.push_back(bind);
 				}
@@ -799,7 +799,7 @@ void CRadialContext::RenderEditorTab()
 				ImGui::Text("Missing binds:");
 				for (auto& [bindId, users] : UnboundKeys)
 				{
-					ImGui::Text(APIDefs->Localization.Translate(GameBindToString(bindId).c_str()));
+					ImGui::Text(APIDefs->Localization_Translate(GameBindToString(bindId).c_str()));
 					ImGui::SameLine();
 					std::string usersStr = "used by ";
 					for (size_t i = 0; i < users.size(); i++)
@@ -946,8 +946,8 @@ void CRadialContext::RenderEditorTab()
 							radial->SetID(this->EditingMenu->GetID());
 							this->EditingMenu->SetID(tmp);
 
-							APIDefs->Localization.Set(radial->GetInputBind().c_str(), "en", radial->GetName().c_str());
-							APIDefs->Localization.Set(this->EditingMenu->GetInputBind().c_str(), "en", this->EditingMenu->GetName().c_str());
+							APIDefs->Localization_Set(radial->GetInputBind().c_str(), "en", radial->GetName().c_str());
+							APIDefs->Localization_Set(this->EditingMenu->GetInputBind().c_str(), "en", this->EditingMenu->GetName().c_str());
 							modifiedBinds = true;
 							HasChanges = true;
 						}
@@ -983,7 +983,7 @@ void CRadialContext::RenderEditorTab()
 					std::string newName = this->GetUnusedName(inputBuff, this->EditingMenu);
 
 					this->EditingMenu->SetName(newName);
-					APIDefs->Localization.Set(this->EditingMenu->GetInputBind().c_str(), "en", newName.c_str());
+					APIDefs->Localization_Set(this->EditingMenu->GetInputBind().c_str(), "en", newName.c_str());
 
 					editingName = false;
 					HasChanges = true;
@@ -1343,11 +1343,11 @@ void CRadialContext::RenderEditorTab()
 								std::filesystem::path iconPath = this->EditingItem->Icon.Value;
 								if (iconPath.is_relative())
 								{
-									APIDefs->Textures.LoadFromFile(this->EditingItem->Icon.Value.c_str(), (GW2Root / this->EditingItem->Icon.Value).string().c_str(), nullptr);
+									APIDefs->Textures_LoadFromFile(this->EditingItem->Icon.Value.c_str(), (GW2Root / this->EditingItem->Icon.Value).string().c_str(), nullptr);
 								}
 								else
 								{
-									APIDefs->Textures.LoadFromFile(this->EditingItem->Icon.Value.c_str(), this->EditingItem->Icon.Value.c_str(), nullptr);
+									APIDefs->Textures_LoadFromFile(this->EditingItem->Icon.Value.c_str(), this->EditingItem->Icon.Value.c_str(), nullptr);
 								}
 								HasChanges = true;
 							}
@@ -1376,7 +1376,7 @@ void CRadialContext::RenderEditorTab()
 						if (!this->EditingItem->Icon.Value.empty())
 						{
 							this->EditingItem->Icon.Texture = nullptr;
-							APIDefs->Textures.LoadFromURL(this->EditingItem->Icon.Value.c_str(), URL::GetBase(this->EditingItem->Icon.Value).c_str(), URL::GetEndpoint(this->EditingItem->Icon.Value).c_str(), nullptr);
+							APIDefs->Textures_LoadFromURL(this->EditingItem->Icon.Value.c_str(), URL::GetBase(this->EditingItem->Icon.Value).c_str(), URL::GetEndpoint(this->EditingItem->Icon.Value).c_str(), nullptr);
 						}
 						HasChanges = true;
 					}
@@ -1581,234 +1581,234 @@ void CRadialContext::RenderEditorTab()
 						case EActionType::GameInputBindPress:
 						case EActionType::GameInputBindRelease:
 						{
-							if (ImGui::BeginCombo(("##actiongamebind" + std::to_string(i)).c_str(), APIDefs->Localization.Translate(GameBindToString(((ActionGameInputBind*)action)->Identifier).c_str())))
+							if (ImGui::BeginCombo(("##actiongamebind" + std::to_string(i)).c_str(), APIDefs->Localization_Translate(GameBindToString(((ActionGameInputBind*)action)->Identifier).c_str())))
 							{
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Movement))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Movement))")))
 								{
-									GameBindSelectable(action, "((MoveForward))", EGameBinds_MoveForward);
-									GameBindSelectable(action, "((MoveBackward))", EGameBinds_MoveBackward);
-									GameBindSelectable(action, "((MoveLeft))", EGameBinds_MoveLeft);
-									GameBindSelectable(action, "((MoveRight))", EGameBinds_MoveRight);
-									GameBindSelectable(action, "((MoveTurnLeft))", EGameBinds_MoveTurnLeft);
-									GameBindSelectable(action, "((MoveTurnRight))", EGameBinds_MoveTurnRight);
-									GameBindSelectable(action, "((MoveDodge))", EGameBinds_MoveDodge);
-									GameBindSelectable(action, "((MoveAutoRun))", EGameBinds_MoveAutoRun);
-									GameBindSelectable(action, "((MoveWalk))", EGameBinds_MoveWalk);
-									GameBindSelectable(action, "((MoveJump))", EGameBinds_MoveJump_SwimUp_FlyUp);
-									GameBindSelectable(action, "((MoveSwimDown))", EGameBinds_MoveSwimDown_FlyDown);
-									GameBindSelectable(action, "((MoveAboutFace))", EGameBinds_MoveAboutFace);
+									GameBindSelectable(action, "((MoveForward))", GB_MoveForward);
+									GameBindSelectable(action, "((MoveBackward))", GB_MoveBackward);
+									GameBindSelectable(action, "((MoveLeft))", GB_MoveLeft);
+									GameBindSelectable(action, "((MoveRight))", GB_MoveRight);
+									GameBindSelectable(action, "((MoveTurnLeft))", GB_MoveTurnLeft);
+									GameBindSelectable(action, "((MoveTurnRight))", GB_MoveTurnRight);
+									GameBindSelectable(action, "((MoveDodge))", GB_MoveDodge);
+									GameBindSelectable(action, "((MoveAutoRun))", GB_MoveAutoRun);
+									GameBindSelectable(action, "((MoveWalk))", GB_MoveWalk);
+									GameBindSelectable(action, "((MoveJump))", GB_MoveJump_SwimUp_FlyUp);
+									GameBindSelectable(action, "((MoveSwimDown))", GB_MoveSwimDown_FlyDown);
+									GameBindSelectable(action, "((MoveAboutFace))", GB_MoveAboutFace);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Skills))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Skills))")))
 								{
-									GameBindSelectable(action, "((SkillWeaponSwap))", EGameBinds_SkillWeaponSwap);
-									GameBindSelectable(action, "((SkillWeapon1))", EGameBinds_SkillWeapon1);
-									GameBindSelectable(action, "((SkillWeapon2))", EGameBinds_SkillWeapon2);
-									GameBindSelectable(action, "((SkillWeapon3))", EGameBinds_SkillWeapon3);
-									GameBindSelectable(action, "((SkillWeapon4))", EGameBinds_SkillWeapon4);
-									GameBindSelectable(action, "((SkillWeapon5))", EGameBinds_SkillWeapon5);
-									GameBindSelectable(action, "((SkillHeal))", EGameBinds_SkillHeal);
-									GameBindSelectable(action, "((SkillUtility1))", EGameBinds_SkillUtility1);
-									GameBindSelectable(action, "((SkillUtility2))", EGameBinds_SkillUtility2);
-									GameBindSelectable(action, "((SkillUtility3))", EGameBinds_SkillUtility3);
-									GameBindSelectable(action, "((SkillElite))", EGameBinds_SkillElite);
-									GameBindSelectable(action, "((SkillProfession1))", EGameBinds_SkillProfession1);
-									GameBindSelectable(action, "((SkillProfession2))", EGameBinds_SkillProfession2);
-									GameBindSelectable(action, "((SkillProfession3))", EGameBinds_SkillProfession3);
-									GameBindSelectable(action, "((SkillProfession4))", EGameBinds_SkillProfession4);
-									GameBindSelectable(action, "((SkillProfession5))", EGameBinds_SkillProfession5);
-									GameBindSelectable(action, "((SkillProfession6))", EGameBinds_SkillProfession6);
-									GameBindSelectable(action, "((SkillProfession7))", EGameBinds_SkillProfession7);
-									GameBindSelectable(action, "((SkillSpecialAction))", EGameBinds_SkillSpecialAction);
+									GameBindSelectable(action, "((SkillWeaponSwap))", GB_SkillWeaponSwap);
+									GameBindSelectable(action, "((SkillWeapon1))", GB_SkillWeapon1);
+									GameBindSelectable(action, "((SkillWeapon2))", GB_SkillWeapon2);
+									GameBindSelectable(action, "((SkillWeapon3))", GB_SkillWeapon3);
+									GameBindSelectable(action, "((SkillWeapon4))", GB_SkillWeapon4);
+									GameBindSelectable(action, "((SkillWeapon5))", GB_SkillWeapon5);
+									GameBindSelectable(action, "((SkillHeal))", GB_SkillHeal);
+									GameBindSelectable(action, "((SkillUtility1))", GB_SkillUtility1);
+									GameBindSelectable(action, "((SkillUtility2))", GB_SkillUtility2);
+									GameBindSelectable(action, "((SkillUtility3))", GB_SkillUtility3);
+									GameBindSelectable(action, "((SkillElite))", GB_SkillElite);
+									GameBindSelectable(action, "((SkillProfession1))", GB_SkillProfession1);
+									GameBindSelectable(action, "((SkillProfession2))", GB_SkillProfession2);
+									GameBindSelectable(action, "((SkillProfession3))", GB_SkillProfession3);
+									GameBindSelectable(action, "((SkillProfession4))", GB_SkillProfession4);
+									GameBindSelectable(action, "((SkillProfession5))", GB_SkillProfession5);
+									GameBindSelectable(action, "((SkillProfession6))", GB_SkillProfession6);
+									GameBindSelectable(action, "((SkillProfession7))", GB_SkillProfession7);
+									GameBindSelectable(action, "((SkillSpecialAction))", GB_SkillSpecialAction);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Targeting))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Targeting))")))
 								{
-									GameBindSelectable(action, "((TargetAlert))", EGameBinds_TargetAlert);
-									GameBindSelectable(action, "((TargetCall))", EGameBinds_TargetCall);
-									GameBindSelectable(action, "((TargetTake))", EGameBinds_TargetTake);
-									GameBindSelectable(action, "((TargetCallLocal))", EGameBinds_TargetCallLocal);
-									GameBindSelectable(action, "((TargetTakeLocal))", EGameBinds_TargetTakeLocal);
-									GameBindSelectable(action, "((TargetEnemyNearest))", EGameBinds_TargetEnemyNearest);
-									GameBindSelectable(action, "((TargetEnemyNext))", EGameBinds_TargetEnemyNext);
-									GameBindSelectable(action, "((TargetEnemyPrev))", EGameBinds_TargetEnemyPrev);
-									GameBindSelectable(action, "((TargetAllyNearest))", EGameBinds_TargetAllyNearest);
-									GameBindSelectable(action, "((TargetAllyNext))", EGameBinds_TargetAllyNext);
-									GameBindSelectable(action, "((TargetAllyPrev))", EGameBinds_TargetAllyPrev);
-									GameBindSelectable(action, "((TargetLock))", EGameBinds_TargetLock);
-									GameBindSelectable(action, "((TargetSnapGroundTarget))", EGameBinds_TargetSnapGroundTarget);
-									GameBindSelectable(action, "((TargetSnapGroundTargetToggle))", EGameBinds_TargetSnapGroundTargetToggle);
-									GameBindSelectable(action, "((TargetAutoTargetingDisable))", EGameBinds_TargetAutoTargetingDisable);
-									GameBindSelectable(action, "((TargetAutoTargetingToggle))", EGameBinds_TargetAutoTargetingToggle);
-									GameBindSelectable(action, "((TargetAllyTargetingMode))", EGameBinds_TargetAllyTargetingMode);
-									GameBindSelectable(action, "((TargetAllyTargetingModeToggle))", EGameBinds_TargetAllyTargetingModeToggle);
+									GameBindSelectable(action, "((TargetAlert))", GB_TargetAlert);
+									GameBindSelectable(action, "((TargetCall))", GB_TargetCall);
+									GameBindSelectable(action, "((TargetTake))", GB_TargetTake);
+									GameBindSelectable(action, "((TargetCallLocal))", GB_TargetCallLocal);
+									GameBindSelectable(action, "((TargetTakeLocal))", GB_TargetTakeLocal);
+									GameBindSelectable(action, "((TargetEnemyNearest))", GB_TargetEnemyNearest);
+									GameBindSelectable(action, "((TargetEnemyNext))", GB_TargetEnemyNext);
+									GameBindSelectable(action, "((TargetEnemyPrev))", GB_TargetEnemyPrev);
+									GameBindSelectable(action, "((TargetAllyNearest))", GB_TargetAllyNearest);
+									GameBindSelectable(action, "((TargetAllyNext))", GB_TargetAllyNext);
+									GameBindSelectable(action, "((TargetAllyPrev))", GB_TargetAllyPrev);
+									GameBindSelectable(action, "((TargetLock))", GB_TargetLock);
+									GameBindSelectable(action, "((TargetSnapGroundTarget))", GB_TargetSnapGroundTarget);
+									GameBindSelectable(action, "((TargetSnapGroundTargetToggle))", GB_TargetSnapGroundTargetToggle);
+									GameBindSelectable(action, "((TargetAutoTargetingDisable))", GB_TargetAutoTargetingDisable);
+									GameBindSelectable(action, "((TargetAutoTargetingToggle))", GB_TargetAutoTargetingToggle);
+									GameBindSelectable(action, "((TargetAllyTargetingMode))", GB_TargetAllyTargetingMode);
+									GameBindSelectable(action, "((TargetAllyTargetingModeToggle))", GB_TargetAllyTargetingModeToggle);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((User Interface))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((User Interface))")))
 								{
-									GameBindSelectable(action, "((UiCommerce))", EGameBinds_UiCommerce);
-									GameBindSelectable(action, "((UiContacts))", EGameBinds_UiContacts);
-									GameBindSelectable(action, "((UiGuild))", EGameBinds_UiGuild);
-									GameBindSelectable(action, "((UiHero))", EGameBinds_UiHero);
-									GameBindSelectable(action, "((UiInventory))", EGameBinds_UiInventory);
-									GameBindSelectable(action, "((UiKennel))", EGameBinds_UiKennel);
-									GameBindSelectable(action, "((UiLogout))", EGameBinds_UiLogout);
-									GameBindSelectable(action, "((UiMail))", EGameBinds_UiMail);
-									GameBindSelectable(action, "((UiOptions))", EGameBinds_UiOptions);
-									GameBindSelectable(action, "((UiParty))", EGameBinds_UiParty);
-									GameBindSelectable(action, "((UiPvp))", EGameBinds_UiPvp);
-									GameBindSelectable(action, "((UiPvpBuild))", EGameBinds_UiPvpBuild);
-									GameBindSelectable(action, "((UiScoreboard))", EGameBinds_UiScoreboard);
-									GameBindSelectable(action, "((UiSeasonalObjectivesShop))", EGameBinds_UiSeasonalObjectivesShop);
-									GameBindSelectable(action, "((UiInformation))", EGameBinds_UiInformation);
-									GameBindSelectable(action, "((UiChatToggle))", EGameBinds_UiChatToggle);
-									GameBindSelectable(action, "((UiChatCommand))", EGameBinds_UiChatCommand);
-									GameBindSelectable(action, "((UiChatFocus))", EGameBinds_UiChatFocus);
-									GameBindSelectable(action, "((UiChatReply))", EGameBinds_UiChatReply);
-									GameBindSelectable(action, "((UiToggle))", EGameBinds_UiToggle);
-									GameBindSelectable(action, "((UiSquadBroadcastChatToggle))", EGameBinds_UiSquadBroadcastChatToggle);
-									GameBindSelectable(action, "((UiSquadBroadcastChatCommand))", EGameBinds_UiSquadBroadcastChatCommand);
-									GameBindSelectable(action, "((UiSquadBroadcastChatFocus))", EGameBinds_UiSquadBroadcastChatFocus);
+									GameBindSelectable(action, "((UiCommerce))", GB_UiCommerce);
+									GameBindSelectable(action, "((UiContacts))", GB_UiContacts);
+									GameBindSelectable(action, "((UiGuild))", GB_UiGuild);
+									GameBindSelectable(action, "((UiHero))", GB_UiHero);
+									GameBindSelectable(action, "((UiInventory))", GB_UiInventory);
+									GameBindSelectable(action, "((UiKennel))", GB_UiKennel);
+									GameBindSelectable(action, "((UiLogout))", GB_UiLogout);
+									GameBindSelectable(action, "((UiMail))", GB_UiMail);
+									GameBindSelectable(action, "((UiOptions))", GB_UiOptions);
+									GameBindSelectable(action, "((UiParty))", GB_UiParty);
+									GameBindSelectable(action, "((UiPvp))", GB_UiPvp);
+									GameBindSelectable(action, "((UiPvpBuild))", GB_UiPvpBuild);
+									GameBindSelectable(action, "((UiScoreboard))", GB_UiScoreboard);
+									GameBindSelectable(action, "((UiSeasonalObjectivesShop))", GB_UiSeasonalObjectivesShop);
+									GameBindSelectable(action, "((UiInformation))", GB_UiInformation);
+									GameBindSelectable(action, "((UiChatToggle))", GB_UiChatToggle);
+									GameBindSelectable(action, "((UiChatCommand))", GB_UiChatCommand);
+									GameBindSelectable(action, "((UiChatFocus))", GB_UiChatFocus);
+									GameBindSelectable(action, "((UiChatReply))", GB_UiChatReply);
+									GameBindSelectable(action, "((UiToggle))", GB_UiToggle);
+									GameBindSelectable(action, "((UiSquadBroadcastChatToggle))", GB_UiSquadBroadcastChatToggle);
+									GameBindSelectable(action, "((UiSquadBroadcastChatCommand))", GB_UiSquadBroadcastChatCommand);
+									GameBindSelectable(action, "((UiSquadBroadcastChatFocus))", GB_UiSquadBroadcastChatFocus);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Camera))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Camera))")))
 								{
-									GameBindSelectable(action, "((CameraFree))", EGameBinds_CameraFree);
-									GameBindSelectable(action, "((CameraZoomIn))", EGameBinds_CameraZoomIn);
-									GameBindSelectable(action, "((CameraZoomOut))", EGameBinds_CameraZoomOut);
-									GameBindSelectable(action, "((CameraReverse))", EGameBinds_CameraReverse);
-									GameBindSelectable(action, "((CameraActionMode))", EGameBinds_CameraActionMode);
-									GameBindSelectable(action, "((CameraActionModeDisable))", EGameBinds_CameraActionModeDisable);
+									GameBindSelectable(action, "((CameraFree))", GB_CameraFree);
+									GameBindSelectable(action, "((CameraZoomIn))", GB_CameraZoomIn);
+									GameBindSelectable(action, "((CameraZoomOut))", GB_CameraZoomOut);
+									GameBindSelectable(action, "((CameraReverse))", GB_CameraReverse);
+									GameBindSelectable(action, "((CameraActionMode))", GB_CameraActionMode);
+									GameBindSelectable(action, "((CameraActionModeDisable))", GB_CameraActionModeDisable);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Screenshot))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Screenshot))")))
 								{
-									GameBindSelectable(action, "((ScreenshotNormal))", EGameBinds_ScreenshotNormal);
-									GameBindSelectable(action, "((ScreenshotStereoscopic))", EGameBinds_ScreenshotStereoscopic);
+									GameBindSelectable(action, "((ScreenshotNormal))", GB_ScreenshotNormal);
+									GameBindSelectable(action, "((ScreenshotStereoscopic))", GB_ScreenshotStereoscopic);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Map))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Map))")))
 								{
-									GameBindSelectable(action, "((MapToggle))", EGameBinds_MapToggle);
-									GameBindSelectable(action, "((MapFocusPlayer))", EGameBinds_MapFocusPlayer);
-									GameBindSelectable(action, "((MapFloorDown))", EGameBinds_MapFloorDown);
-									GameBindSelectable(action, "((MapFloorUp))", EGameBinds_MapFloorUp);
-									GameBindSelectable(action, "((MapZoomIn))", EGameBinds_MapZoomIn);
-									GameBindSelectable(action, "((MapZoomOut))", EGameBinds_MapZoomOut);
+									GameBindSelectable(action, "((MapToggle))", GB_MapToggle);
+									GameBindSelectable(action, "((MapFocusPlayer))", GB_MapFocusPlayer);
+									GameBindSelectable(action, "((MapFloorDown))", GB_MapFloorDown);
+									GameBindSelectable(action, "((MapFloorUp))", GB_MapFloorUp);
+									GameBindSelectable(action, "((MapZoomIn))", GB_MapZoomIn);
+									GameBindSelectable(action, "((MapZoomOut))", GB_MapZoomOut);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Mounts))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Mounts))")))
 								{
-									GameBindSelectable(action, "((SpumoniToggle))", EGameBinds_SpumoniToggle);
-									GameBindSelectable(action, "((SpumoniMovement))", EGameBinds_SpumoniMovement);
-									GameBindSelectable(action, "((SpumoniSecondaryMovement))", EGameBinds_SpumoniSecondaryMovement);
-									GameBindSelectable(action, "((SpumoniMAM01))", EGameBinds_SpumoniMAM01);
-									GameBindSelectable(action, "((SpumoniMAM02))", EGameBinds_SpumoniMAM02);
-									GameBindSelectable(action, "((SpumoniMAM03))", EGameBinds_SpumoniMAM03);
-									GameBindSelectable(action, "((SpumoniMAM04))", EGameBinds_SpumoniMAM04);
-									GameBindSelectable(action, "((SpumoniMAM05))", EGameBinds_SpumoniMAM05);
-									GameBindSelectable(action, "((SpumoniMAM06))", EGameBinds_SpumoniMAM06);
-									GameBindSelectable(action, "((SpumoniMAM07))", EGameBinds_SpumoniMAM07);
-									GameBindSelectable(action, "((SpumoniMAM08))", EGameBinds_SpumoniMAM08);
-									GameBindSelectable(action, "((SpumoniMAM09))", EGameBinds_SpumoniMAM09);
+									GameBindSelectable(action, "((SpumoniToggle))", GB_SpumoniToggle);
+									GameBindSelectable(action, "((SpumoniMovement))", GB_SpumoniMovement);
+									GameBindSelectable(action, "((SpumoniSecondaryMovement))", GB_SpumoniSecondaryMovement);
+									GameBindSelectable(action, "((SpumoniMAM01))", GB_SpumoniMAM01);
+									GameBindSelectable(action, "((SpumoniMAM02))", GB_SpumoniMAM02);
+									GameBindSelectable(action, "((SpumoniMAM03))", GB_SpumoniMAM03);
+									GameBindSelectable(action, "((SpumoniMAM04))", GB_SpumoniMAM04);
+									GameBindSelectable(action, "((SpumoniMAM05))", GB_SpumoniMAM05);
+									GameBindSelectable(action, "((SpumoniMAM06))", GB_SpumoniMAM06);
+									GameBindSelectable(action, "((SpumoniMAM07))", GB_SpumoniMAM07);
+									GameBindSelectable(action, "((SpumoniMAM08))", GB_SpumoniMAM08);
+									GameBindSelectable(action, "((SpumoniMAM09))", GB_SpumoniMAM09);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Spectators))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Spectators))")))
 								{
-									GameBindSelectable(action, "((SpectatorNearestFixed))", EGameBinds_SpectatorNearestFixed);
-									GameBindSelectable(action, "((SpectatorNearestPlayer))", EGameBinds_SpectatorNearestPlayer);
-									GameBindSelectable(action, "((SpectatorPlayerRed1))", EGameBinds_SpectatorPlayerRed1);
-									GameBindSelectable(action, "((SpectatorPlayerRed2))", EGameBinds_SpectatorPlayerRed2);
-									GameBindSelectable(action, "((SpectatorPlayerRed3))", EGameBinds_SpectatorPlayerRed3);
-									GameBindSelectable(action, "((SpectatorPlayerRed4))", EGameBinds_SpectatorPlayerRed4);
-									GameBindSelectable(action, "((SpectatorPlayerRed5))", EGameBinds_SpectatorPlayerRed5);
-									GameBindSelectable(action, "((SpectatorPlayerBlue1))", EGameBinds_SpectatorPlayerBlue1);
-									GameBindSelectable(action, "((SpectatorPlayerBlue2))", EGameBinds_SpectatorPlayerBlue2);
-									GameBindSelectable(action, "((SpectatorPlayerBlue3))", EGameBinds_SpectatorPlayerBlue3);
-									GameBindSelectable(action, "((SpectatorPlayerBlue4))", EGameBinds_SpectatorPlayerBlue4);
-									GameBindSelectable(action, "((SpectatorPlayerBlue5))", EGameBinds_SpectatorPlayerBlue5);
-									GameBindSelectable(action, "((SpectatorFreeCamera))", EGameBinds_SpectatorFreeCamera);
-									GameBindSelectable(action, "((SpectatorFreeCameraMode))", EGameBinds_SpectatorFreeCameraMode);
-									GameBindSelectable(action, "((SpectatorFreeMoveForward))", EGameBinds_SpectatorFreeMoveForward);
-									GameBindSelectable(action, "((SpectatorFreeMoveBackward))", EGameBinds_SpectatorFreeMoveBackward);
-									GameBindSelectable(action, "((SpectatorFreeMoveLeft))", EGameBinds_SpectatorFreeMoveLeft);
-									GameBindSelectable(action, "((SpectatorFreeMoveRight))", EGameBinds_SpectatorFreeMoveRight);
-									GameBindSelectable(action, "((SpectatorFreeMoveUp))", EGameBinds_SpectatorFreeMoveUp);
-									GameBindSelectable(action, "((SpectatorFreeMoveDown))", EGameBinds_SpectatorFreeMoveDown);
+									GameBindSelectable(action, "((SpectatorNearestFixed))", GB_SpectatorNearestFixed);
+									GameBindSelectable(action, "((SpectatorNearestPlayer))", GB_SpectatorNearestPlayer);
+									GameBindSelectable(action, "((SpectatorPlayerRed1))", GB_SpectatorPlayerRed1);
+									GameBindSelectable(action, "((SpectatorPlayerRed2))", GB_SpectatorPlayerRed2);
+									GameBindSelectable(action, "((SpectatorPlayerRed3))", GB_SpectatorPlayerRed3);
+									GameBindSelectable(action, "((SpectatorPlayerRed4))", GB_SpectatorPlayerRed4);
+									GameBindSelectable(action, "((SpectatorPlayerRed5))", GB_SpectatorPlayerRed5);
+									GameBindSelectable(action, "((SpectatorPlayerBlue1))", GB_SpectatorPlayerBlue1);
+									GameBindSelectable(action, "((SpectatorPlayerBlue2))", GB_SpectatorPlayerBlue2);
+									GameBindSelectable(action, "((SpectatorPlayerBlue3))", GB_SpectatorPlayerBlue3);
+									GameBindSelectable(action, "((SpectatorPlayerBlue4))", GB_SpectatorPlayerBlue4);
+									GameBindSelectable(action, "((SpectatorPlayerBlue5))", GB_SpectatorPlayerBlue5);
+									GameBindSelectable(action, "((SpectatorFreeCamera))", GB_SpectatorFreeCamera);
+									GameBindSelectable(action, "((SpectatorFreeCameraMode))", GB_SpectatorFreeCameraMode);
+									GameBindSelectable(action, "((SpectatorFreeMoveForward))", GB_SpectatorFreeMoveForward);
+									GameBindSelectable(action, "((SpectatorFreeMoveBackward))", GB_SpectatorFreeMoveBackward);
+									GameBindSelectable(action, "((SpectatorFreeMoveLeft))", GB_SpectatorFreeMoveLeft);
+									GameBindSelectable(action, "((SpectatorFreeMoveRight))", GB_SpectatorFreeMoveRight);
+									GameBindSelectable(action, "((SpectatorFreeMoveUp))", GB_SpectatorFreeMoveUp);
+									GameBindSelectable(action, "((SpectatorFreeMoveDown))", GB_SpectatorFreeMoveDown);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Squad))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Squad))")))
 								{
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld1))", EGameBinds_SquadMarkerPlaceWorld1);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld2))", EGameBinds_SquadMarkerPlaceWorld2);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld3))", EGameBinds_SquadMarkerPlaceWorld3);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld4))", EGameBinds_SquadMarkerPlaceWorld4);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld5))", EGameBinds_SquadMarkerPlaceWorld5);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld6))", EGameBinds_SquadMarkerPlaceWorld6);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld7))", EGameBinds_SquadMarkerPlaceWorld7);
-									GameBindSelectable(action, "((SquadMarkerPlaceWorld8))", EGameBinds_SquadMarkerPlaceWorld8);
-									GameBindSelectable(action, "((SquadMarkerClearAllWorld))", EGameBinds_SquadMarkerClearAllWorld);
-									GameBindSelectable(action, "((SquadMarkerSetAgent1))", EGameBinds_SquadMarkerSetAgent1);
-									GameBindSelectable(action, "((SquadMarkerSetAgent2))", EGameBinds_SquadMarkerSetAgent2);
-									GameBindSelectable(action, "((SquadMarkerSetAgent3))", EGameBinds_SquadMarkerSetAgent3);
-									GameBindSelectable(action, "((SquadMarkerSetAgent4))", EGameBinds_SquadMarkerSetAgent4);
-									GameBindSelectable(action, "((SquadMarkerSetAgent5))", EGameBinds_SquadMarkerSetAgent5);
-									GameBindSelectable(action, "((SquadMarkerSetAgent6))", EGameBinds_SquadMarkerSetAgent6);
-									GameBindSelectable(action, "((SquadMarkerSetAgent7))", EGameBinds_SquadMarkerSetAgent7);
-									GameBindSelectable(action, "((SquadMarkerSetAgent8))", EGameBinds_SquadMarkerSetAgent8);
-									GameBindSelectable(action, "((SquadMarkerClearAllAgent))", EGameBinds_SquadMarkerClearAllAgent);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld1))", GB_SquadMarkerPlaceWorld1);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld2))", GB_SquadMarkerPlaceWorld2);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld3))", GB_SquadMarkerPlaceWorld3);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld4))", GB_SquadMarkerPlaceWorld4);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld5))", GB_SquadMarkerPlaceWorld5);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld6))", GB_SquadMarkerPlaceWorld6);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld7))", GB_SquadMarkerPlaceWorld7);
+									GameBindSelectable(action, "((SquadMarkerPlaceWorld8))", GB_SquadMarkerPlaceWorld8);
+									GameBindSelectable(action, "((SquadMarkerClearAllWorld))", GB_SquadMarkerClearAllWorld);
+									GameBindSelectable(action, "((SquadMarkerSetAgent1))", GB_SquadMarkerSetAgent1);
+									GameBindSelectable(action, "((SquadMarkerSetAgent2))", GB_SquadMarkerSetAgent2);
+									GameBindSelectable(action, "((SquadMarkerSetAgent3))", GB_SquadMarkerSetAgent3);
+									GameBindSelectable(action, "((SquadMarkerSetAgent4))", GB_SquadMarkerSetAgent4);
+									GameBindSelectable(action, "((SquadMarkerSetAgent5))", GB_SquadMarkerSetAgent5);
+									GameBindSelectable(action, "((SquadMarkerSetAgent6))", GB_SquadMarkerSetAgent6);
+									GameBindSelectable(action, "((SquadMarkerSetAgent7))", GB_SquadMarkerSetAgent7);
+									GameBindSelectable(action, "((SquadMarkerSetAgent8))", GB_SquadMarkerSetAgent8);
+									GameBindSelectable(action, "((SquadMarkerClearAllAgent))", GB_SquadMarkerClearAllAgent);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Mastery Skills))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Mastery Skills))")))
 								{
-									GameBindSelectable(action, "((MasteryAccess))", EGameBinds_MasteryAccess);
-									GameBindSelectable(action, "((MasteryAccess01))", EGameBinds_MasteryAccess01);
-									GameBindSelectable(action, "((MasteryAccess02))", EGameBinds_MasteryAccess02);
-									GameBindSelectable(action, "((MasteryAccess03))", EGameBinds_MasteryAccess03);
-									GameBindSelectable(action, "((MasteryAccess04))", EGameBinds_MasteryAccess04);
-									GameBindSelectable(action, "((MasteryAccess05))", EGameBinds_MasteryAccess05);
-									GameBindSelectable(action, "((MasteryAccess06))", EGameBinds_MasteryAccess06);
+									GameBindSelectable(action, "((MasteryAccess))", GB_MasteryAccess);
+									GameBindSelectable(action, "((MasteryAccess01))", GB_MasteryAccess01);
+									GameBindSelectable(action, "((MasteryAccess02))", GB_MasteryAccess02);
+									GameBindSelectable(action, "((MasteryAccess03))", GB_MasteryAccess03);
+									GameBindSelectable(action, "((MasteryAccess04))", GB_MasteryAccess04);
+									GameBindSelectable(action, "((MasteryAccess05))", GB_MasteryAccess05);
+									GameBindSelectable(action, "((MasteryAccess06))", GB_MasteryAccess06);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Miscellaneous))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Miscellaneous))")))
 								{
-									GameBindSelectable(action, "((MiscAoELoot))", EGameBinds_MiscAoELoot);
-									GameBindSelectable(action, "((MiscInteract))", EGameBinds_MiscInteract);
-									GameBindSelectable(action, "((MiscShowEnemies))", EGameBinds_MiscShowEnemies);
-									GameBindSelectable(action, "((MiscShowAllies))", EGameBinds_MiscShowAllies);
-									GameBindSelectable(action, "((MiscCombatStance))", EGameBinds_MiscCombatStance);
-									GameBindSelectable(action, "((MiscToggleLanguage))", EGameBinds_MiscToggleLanguage);
-									GameBindSelectable(action, "((MiscTogglePetCombat))", EGameBinds_MiscTogglePetCombat);
-									GameBindSelectable(action, "((MiscToggleFullScreen))", EGameBinds_MiscToggleFullScreen);
-									GameBindSelectable(action, "((MiscToggleDecorationMode))", EGameBinds_MiscToggleDecorationMode);
-									GameBindSelectable(action, "((ToyUseDefault))", EGameBinds_ToyUseDefault);
-									GameBindSelectable(action, "((ToyUseSlot1))", EGameBinds_ToyUseSlot1);
-									GameBindSelectable(action, "((ToyUseSlot2))", EGameBinds_ToyUseSlot2);
-									GameBindSelectable(action, "((ToyUseSlot3))", EGameBinds_ToyUseSlot3);
-									GameBindSelectable(action, "((ToyUseSlot4))", EGameBinds_ToyUseSlot4);
-									GameBindSelectable(action, "((ToyUseSlot5))", EGameBinds_ToyUseSlot5);
+									GameBindSelectable(action, "((MiscAoELoot))", GB_MiscAoELoot);
+									GameBindSelectable(action, "((MiscInteract))", GB_MiscInteract);
+									GameBindSelectable(action, "((MiscShowEnemies))", GB_MiscShowEnemies);
+									GameBindSelectable(action, "((MiscShowAllies))", GB_MiscShowAllies);
+									GameBindSelectable(action, "((MiscCombatStance))", GB_MiscCombatStance);
+									GameBindSelectable(action, "((MiscToggleLanguage))", GB_MiscToggleLanguage);
+									GameBindSelectable(action, "((MiscTogglePetCombat))", GB_MiscTogglePetCombat);
+									GameBindSelectable(action, "((MiscToggleFullScreen))", GB_MiscToggleFullScreen);
+									GameBindSelectable(action, "((MiscToggleDecorationMode))", GB_MiscToggleDecorationMode);
+									GameBindSelectable(action, "((ToyUseDefault))", GB_ToyUseDefault);
+									GameBindSelectable(action, "((ToyUseSlot1))", GB_ToyUseSlot1);
+									GameBindSelectable(action, "((ToyUseSlot2))", GB_ToyUseSlot2);
+									GameBindSelectable(action, "((ToyUseSlot3))", GB_ToyUseSlot3);
+									GameBindSelectable(action, "((ToyUseSlot4))", GB_ToyUseSlot4);
+									GameBindSelectable(action, "((ToyUseSlot5))", GB_ToyUseSlot5);
 									ImGui::EndMenu();
 								}
-								if (ImGui::BeginMenu(APIDefs->Localization.Translate("((Templates))")))
+								if (ImGui::BeginMenu(APIDefs->Localization_Translate("((Templates))")))
 								{
-									GameBindSelectable(action, "((Loadout1))", EGameBinds_Loadout1);
-									GameBindSelectable(action, "((Loadout2))", EGameBinds_Loadout2);
-									GameBindSelectable(action, "((Loadout3))", EGameBinds_Loadout3);
-									GameBindSelectable(action, "((Loadout4))", EGameBinds_Loadout4);
-									GameBindSelectable(action, "((Loadout5))", EGameBinds_Loadout5);
-									GameBindSelectable(action, "((Loadout6))", EGameBinds_Loadout6);
-									GameBindSelectable(action, "((Loadout7))", EGameBinds_Loadout7);
-									GameBindSelectable(action, "((Loadout8))", EGameBinds_Loadout8);
-									GameBindSelectable(action, "((Loadout9))", EGameBinds_Loadout9);
-									GameBindSelectable(action, "((GearLoadout1))", EGameBinds_GearLoadout1);
-									GameBindSelectable(action, "((GearLoadout2))", EGameBinds_GearLoadout2);
-									GameBindSelectable(action, "((GearLoadout3))", EGameBinds_GearLoadout3);
-									GameBindSelectable(action, "((GearLoadout4))", EGameBinds_GearLoadout4);
-									GameBindSelectable(action, "((GearLoadout5))", EGameBinds_GearLoadout5);
-									GameBindSelectable(action, "((GearLoadout6))", EGameBinds_GearLoadout6);
-									GameBindSelectable(action, "((GearLoadout7))", EGameBinds_GearLoadout7);
-									GameBindSelectable(action, "((GearLoadout8))", EGameBinds_GearLoadout8);
-									GameBindSelectable(action, "((GearLoadout9))", EGameBinds_GearLoadout9);
+									GameBindSelectable(action, "((Loadout1))", GB_Loadout1);
+									GameBindSelectable(action, "((Loadout2))", GB_Loadout2);
+									GameBindSelectable(action, "((Loadout3))", GB_Loadout3);
+									GameBindSelectable(action, "((Loadout4))", GB_Loadout4);
+									GameBindSelectable(action, "((Loadout5))", GB_Loadout5);
+									GameBindSelectable(action, "((Loadout6))", GB_Loadout6);
+									GameBindSelectable(action, "((Loadout7))", GB_Loadout7);
+									GameBindSelectable(action, "((Loadout8))", GB_Loadout8);
+									GameBindSelectable(action, "((Loadout9))", GB_Loadout9);
+									GameBindSelectable(action, "((GearLoadout1))", GB_GearLoadout1);
+									GameBindSelectable(action, "((GearLoadout2))", GB_GearLoadout2);
+									GameBindSelectable(action, "((GearLoadout3))", GB_GearLoadout3);
+									GameBindSelectable(action, "((GearLoadout4))", GB_GearLoadout4);
+									GameBindSelectable(action, "((GearLoadout5))", GB_GearLoadout5);
+									GameBindSelectable(action, "((GearLoadout6))", GB_GearLoadout6);
+									GameBindSelectable(action, "((GearLoadout7))", GB_GearLoadout7);
+									GameBindSelectable(action, "((GearLoadout8))", GB_GearLoadout8);
+									GameBindSelectable(action, "((GearLoadout9))", GB_GearLoadout9);
 									ImGui::EndMenu();
 								}
 								ImGui::EndCombo();
@@ -2125,10 +2125,10 @@ void CRadialContext::LoadInternal()
 							/* Migrate legacy gamebind that the game removed. */
 							if (actionIdentifier == (EGameBinds)10)
 							{
-								actionIdentifier = EGameBinds_MoveJump_SwimUp_FlyUp;
+								actionIdentifier = GB_MoveJump_SwimUp_FlyUp;
 							}
 
-							if (!APIDefs->GameBinds.IsBound(actionIdentifier))
+							if (!APIDefs->GameBinds_IsBound(actionIdentifier))
 							{
 								auto& keyUsers = UnboundKeys[actionIdentifier];
 
@@ -2159,7 +2159,7 @@ void CRadialContext::LoadInternal()
 		}
 		catch (const json::exception& ex)
 		{
-			APIDefs->Log(ELogLevel_WARNING, "Radial Menus", String::Format("%s could not be parsed. Error: %s", filePath.filename().string().c_str(), ex.what()).c_str());
+			APIDefs->Log(LOGL_WARNING, "Radial Menus", String::Format("%s could not be parsed. Error: %s", filePath.filename().string().c_str(), ex.what()).c_str());
 		}
 
 		if (anyCollision)
@@ -2174,7 +2174,7 @@ void CRadialContext::LoadInternal()
 			}
 			this->GenerateIBMap();
 			this->SaveInternal();
-			APIDefs->UI.SendAlert("Some Radial bindings might have changed due to ID conflicts.");
+			APIDefs->GUI_SendAlert("Some Radial bindings might have changed due to ID conflicts.");
 		}
 	}
 
@@ -2198,8 +2198,8 @@ CRadialMenu* CRadialContext::Add(std::filesystem::path aPath, std::string aIdent
 
 	CRadialMenu* radial = new CRadialMenu(APIDefs, SelfModule, aPath, aID, aIdentifier, 1.0f, 0, aRadialMenuType, aSelectionMode);
 	std::string bind = radial->GetInputBind();
-	APIDefs->InputBinds.RegisterWithString(bind.c_str(), Addon::OnInputBind, "(null)");
-	APIDefs->Localization.Set(bind.c_str(), "en", aIdentifier.c_str());
+	APIDefs->InputBinds_RegisterWithString(bind.c_str(), Addon::OnInputBind, "(null)");
+	APIDefs->Localization_Set(bind.c_str(), "en", aIdentifier.c_str());
 	this->Radials.push_back(radial);
 	this->GenerateIBMap();
 
@@ -2218,7 +2218,7 @@ void CRadialContext::Remove(std::string aIdentifier)
 		}
 
 		std::string bind = (*it)->GetInputBind();
-		APIDefs->InputBinds.Deregister(bind.c_str());
+		APIDefs->InputBinds_Deregister(bind.c_str());
 		delete (*it);
 		this->Radials.erase(it);
 		this->GenerateIBMap();
@@ -2236,7 +2236,7 @@ void CRadialContext::Remove(std::filesystem::path aPath)
 		}
 
 		std::string bind = (*it)->GetInputBind();
-		APIDefs->InputBinds.Deregister(bind.c_str());
+		APIDefs->InputBinds_Deregister(bind.c_str());
 		delete (*it);
 		this->Radials.erase(it);
 		this->GenerateIBMap();

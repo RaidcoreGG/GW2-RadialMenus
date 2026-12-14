@@ -15,7 +15,7 @@ struct Icon
 	std::string                 Value;
 
 	/* runtime */
-	Texture* Texture;
+	Texture_t* Texture;
 };
 
 #endif

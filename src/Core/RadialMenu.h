@@ -46,7 +46,7 @@ class CRadialMenu
 	///----------------------------------------------------------------------------------------------------
 	/// ctor
 	///----------------------------------------------------------------------------------------------------
-	CRadialMenu(AddonAPI* aAPI, HMODULE aModule, std::filesystem::path aPath, int aID, std::string aIdentifier, float aScale = 1.0f, int aHoverTimeout = 0, ERadialType aRadialMenuType = ERadialType::Normal, ESelectionMode aSelectionMode = ESelectionMode::ReleaseOrClick);
+	CRadialMenu(AddonAPI_t* aAPI, HMODULE aModule, std::filesystem::path aPath, int aID, std::string aIdentifier, float aScale = 1.0f, int aHoverTimeout = 0, ERadialType aRadialMenuType = ERadialType::Normal, ESelectionMode aSelectionMode = ESelectionMode::ReleaseOrClick);
 	///----------------------------------------------------------------------------------------------------
 	/// dtor
 	///----------------------------------------------------------------------------------------------------
@@ -269,9 +269,9 @@ class CRadialMenu
 	void ApplyConditionToAll(RadialItem* aItem, Conditions* aOrigin, int aStateIndex);
 
 	private:
-	AddonAPI*                   API;
+	AddonAPI_t*                   API;
 	HMODULE                     Module;
-	NexusLinkData*              NexusLink;
+	NexusLinkData_t*              NexusLink;
 
 	std::filesystem::path       Path;
 
@@ -287,9 +287,9 @@ class CRadialMenu
 	int                         ItemsCapacity;
 	std::vector<RadialItem*>    DrawnItems;
 
-	Texture*                    BaseTexture;
-	Texture*                    DividerTexture;
-	Texture*                    SegmentTexture;
+	Texture_t*                    BaseTexture;
+	Texture_t*                    DividerTexture;
+	Texture_t*                    SegmentTexture;
 
 	ImVec2                      Size;
 	float                       MinimalMouseMoveDistance;

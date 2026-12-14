@@ -11,6 +11,8 @@
 #include "Shared.h"
 #include "Util.h"
 
+using Mumble::Vector3;
+
 #define JUMP_DURATION_MS 800
 #define DISMOUNT_DURATION_MS 700
 

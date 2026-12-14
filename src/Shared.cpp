@@ -1,13 +1,13 @@
 #include "Shared.h"
 
 HMODULE SelfModule                   = nullptr;
-AddonAPI* APIDefs                    = nullptr;
-AddonDefinition AddonDef             = {};
+AddonAPI_t* APIDefs                    = nullptr;
+AddonDefinition_t AddonDef             = {};
 HWND WindowHandle                    = nullptr;
 
 Mumble::Data* MumbleLink             = nullptr;
 Mumble::Identity* MumbleIdentity     = nullptr;
-NexusLinkData* NexusLink             = nullptr;
+NexusLinkData_t* NexusLink             = nullptr;
 RTAPI::RealTimeData* RTAPIData       = nullptr;
 
 CRadialContext* RadialCtx            = nullptr;
